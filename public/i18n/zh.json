@@ -2800,5 +2800,11 @@
   "game_reversi": {
     "name": "黑白棋",
     "title": "黑白棋"
+  },
+  "consent": {
+    "aria": "Cookie 同意",
+    "text": "我们使用 Cookie 进行匿名分析以改进网站。未经您的同意，我们不会追踪任何内容。",
+    "reject": "拒绝",
+    "accept": "接受"
   }
 }

@@ -2802,5 +2802,11 @@
   "game_reversi": {
     "name": "オセロ",
     "title": "オセロ"
+  },
+  "consent": {
+    "aria": "Cookie の同意",
+    "text": "サイト改善のため、匿名の分析に Cookie を使用します。同意がない限り、いかなる追跡も行いません。",
+    "reject": "拒否",
+    "accept": "同意する"
   }
 }

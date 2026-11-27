@@ -2803,5 +2803,11 @@
   "game_reversi": {
     "name": "Reversi",
     "title": "Reversi"
+  },
+  "consent": {
+    "aria": "Cookie-Einwilligung",
+    "text": "Wir verwenden Cookies für anonyme Analysen zur Verbesserung der Website. Ohne Ihre Einwilligung wird nichts erfasst.",
+    "reject": "Ablehnen",
+    "accept": "Akzeptieren"
   }
 }
