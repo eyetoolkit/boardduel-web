@@ -730,36 +730,43 @@ function finish(winner: GPlayer, line: number[] | null): void {
 
   // 结果条：获胜连线命名（设计稿要求）
   const lineText = line ? line.map((i) => notation(i)).join(' – ') : '';
+  // 结构化胜负（P0 修复）：只由座位/执色推导，绝不解析本地化文案。
+  //   ranked / friend：myIdx 座位号（0=黑1、1=白2）→ 与 winner 颜色直接比对
+  //   ai：本地玩家恒执黑（humanSide）；pass：同屏双人，以 P1（黑）视角记 youWin
+  const mySide: GPlayer = state.mode === 'ranked'
+    ? (state.myIdx === null ? state.humanSide : (state.myIdx === 0 ? 1 : 2))
+    : state.mode === 'pass'
+      ? 1
+      : state.humanSide;
+  const iWon = winner === mySide;
+
   let verdict: string;
-  if (state.mode === 'ai') verdict = winner === 1 ? window.t('bi.you_win') : window.t('bi.ai_wins');
+  if (state.mode === 'ai') verdict = iWon ? window.t('bi.you_win') : window.t('bi.ai_wins');
   else if (state.mode === 'pass') verdict = winner === 1 ? window.t('bi.black_wins') : window.t('bi.white_wins');
-  else {
-    const mySide: GPlayer = state.myIdx === 0 ? 1 : 2;
-    verdict = winner === mySide ? window.t('bi.you_win') : window.t('bi.you_lose');
-  }
+  else verdict = iWon ? window.t('bi.you_win') : window.t('bi.you_lose');
 
   // M2（2026-10-01）：仅 classroom 邀请房间上报 track（不污染 PvP）
   if (state.mode === 'ranked' && isClassroom() && state.roomCode) {
     const dur = state.timer ? Date.now() - state.timer.startedAt : 0;
     reportRound(state.roomCode, {
       round: 1,
-      solved: verdict.includes('win') && !verdict.includes('lose'),
+      solved: iWon,
       duration_ms: dur,
-      outcome: verdict.includes('win') && !verdict.includes('lose') ? 'win' : 'loss',
+      outcome: iWon ? 'win' : 'loss',
     });
   }
 
   endVerdict.textContent = verdict;
-  endVerdict.className = 'go-end-verdict ' + (verdict.includes('win') && !verdict.includes('lose') ? 'is-win' : 'is-loss');
+  endVerdict.className = 'go-end-verdict ' + (iWon ? 'is-win' : 'is-loss');
   endLine.textContent = lineText || '—';
   // 2026-10-06：把本局数据留给「分享结果」卡片（终局时快照，避免之后被悔棋改写）
   lastResult = {
-    youWin: verdict.includes('win') && !verdict.includes('lose'),
+    youWin: iWon,
     moves: state.moves.length,
     durationSec: state.timer ? Math.max(1, Math.round((Date.now() - state.timer.startedAt) / 1000)) : 0,
     mode: state.mode,
   };
-  playSfx(verdict.includes('win') && !verdict.includes('lose') ? 'win' : 'lose');
+  playSfx(iWon ? 'win' : 'lose');
   // 不再瞬间跳结算：先看 1.5s 胜局盘面（获胜连线高亮），再自动进结算页
   scheduleEndScreen();
   toast(verdict + (lineText ? ' · ' + lineText : ''));
