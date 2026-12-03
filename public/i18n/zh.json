@@ -2517,6 +2517,7 @@
     "bg_common_reconnect_failed": "连接已断开，重连失败。房间 {code}：把这个码发给对方即可继续这局。",
     "bg_common_opponent_left": "对手已离开",
     "bg_common_reconnected": "已重新连接",
+    "bg_common_review_after_over": "对局结束后可回看棋谱",
     "bg_common_finish_first": "请先完成一局",
     "bg_common_connected_room": "已连接 · 房间 {code}",
     "bg_common_no_moves_yet": "还没有着法",

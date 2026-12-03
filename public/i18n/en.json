@@ -2519,6 +2519,7 @@
     "bg_common_reconnect_failed": "Connection lost — could not reconnect. Room {code}: share this code to resume the game.",
     "bg_common_opponent_left": "Opponent left",
     "bg_common_reconnected": "Reconnected",
+    "bg_common_review_after_over": "Review moves after the game ends.",
     "bg_common_finish_first": "Finish a game first",
     "bg_common_connected_room": "Connected · room {code}",
     "bg_common_no_moves_yet": "No moves yet",
