@@ -30,3 +30,9 @@
 /games/mathlink15/* / 301
 /games/mathlink15 / 301
 /how-to-play/othello/* /games/reversi/ 301
+
+# ── 教师端下线（2026-12-19）─────────────────────────────────────────
+# 三站教师控制台同步下线：teacher/index.html 已移出 vite 入口（源码保留归档），
+# dist 不再产出 /teacher/；旧链接 / 搜索引擎收录一律 301 回首页。
+# 游戏内教室追踪（teacher-track / /api/teacher/*）保留但无入口。
+/teacher*   /   301
