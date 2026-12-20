@@ -98,7 +98,7 @@ function build(cfg) {
   // 头部的 title / description / canonical
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${cfg.head}</title>`);
   h = h.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${cfg.desc}">`);
-  h = h.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="https://boardduel.com/how-to-play/${cfg.slug}/">`);
+  h = h.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="https://www.boardduel.com/how-to-play/${cfg.slug}/">`);
 
   // 面包屑末项
   h = h.replace(/<span class="sep">\/<\/span><span>Connect 4<\/span>/, `<span class="sep">/</span><span>${cfg.name}</span>`);

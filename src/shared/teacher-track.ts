@@ -5,7 +5,7 @@
 
    关键差异：
    · 房间码在 URL 上是 ?c= （不是 ?room=），邀请链接示例
-       https://boardduel.com/games/chess/?c=ABC123&mode=battle&tid=1
+       https://www.boardduel.com/games/chess/?c=ABC123&mode=battle&tid=1
      因此 urlRoomCode() 同时接受 ?room= 和 ?c=。
    · Classroom 标记靠 ?tid=1（教师邀请链接特征）—— 普通 ?c= 是 PvP 房码，
      不弹代号框、不上报，避免 classroom 环境污 PvP 数据。

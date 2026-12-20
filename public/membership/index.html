@@ -8,16 +8,16 @@
 <script>(function(){try{var t=localStorage.getItem('bd-theme2');if(t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#0E0F1E');}}catch(e){}})();</script>
 <title data-i18n-title="title.auto.hc_会员中心BoardDuel_30269">Member Center · BoardDuel</title>
 <meta name="description" data-i18n="membership.meta_desc" content="View points balance, daily quests, invite progress and ad-free privileges. Play games to earn points for ad-free, invite friends for extra rewards.">
-<link rel="canonical" href="https://boardduel.com/membership/">
+<link rel="canonical" href="https://www.boardduel.com/membership/">
 
   
-  <link rel="alternate" hreflang="zh-CN" href="https://boardduel.com/membership/" />
-  <link rel="alternate" hreflang="en" href="https://boardduel.com/membership/?lang=en" />
-  <link rel="alternate" hreflang="ja" href="https://boardduel.com/membership/?lang=ja" />
-  <link rel="alternate" hreflang="es" href="https://boardduel.com/membership/?lang=es" />
-  <link rel="alternate" hreflang="fr" href="https://boardduel.com/membership/?lang=fr" />
-  <link rel="alternate" hreflang="de" href="https://boardduel.com/membership/?lang=de" />
-  <link rel="alternate" hreflang="x-default" href="https://boardduel.com/membership/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://www.boardduel.com/membership/" />
+  <link rel="alternate" hreflang="en" href="https://www.boardduel.com/membership/?lang=en" />
+  <link rel="alternate" hreflang="ja" href="https://www.boardduel.com/membership/?lang=ja" />
+  <link rel="alternate" hreflang="es" href="https://www.boardduel.com/membership/?lang=es" />
+  <link rel="alternate" hreflang="fr" href="https://www.boardduel.com/membership/?lang=fr" />
+  <link rel="alternate" hreflang="de" href="https://www.boardduel.com/membership/?lang=de" />
+  <link rel="alternate" hreflang="x-default" href="https://www.boardduel.com/membership/" />
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:title" data-i18n="membership.og_title" content="Membership Center · BoardDuel">
 <meta property="og:description" data-i18n="membership.og_desc" content="One-stop management for points, quests, and invites.">
@@ -391,7 +391,7 @@
         .then(function(r){ return r.json(); })
         .then(function(d){
           if (!d || d.error) return;
-          document.getElementById('m-invite-link').value = d.urls[0] || ('https://boardduel.com/?ref='+d.code);
+          document.getElementById('m-invite-link').value = d.urls[0] || ('https://www.boardduel.com/?ref='+d.code);
           document.getElementById('m-invite-count').textContent = d.valid_invites;
           if (d.next_milestone) {
             document.getElementById('m-invite-next').textContent =
@@ -613,7 +613,7 @@
             <svg class="duel-icon sf-emoji" aria-hidden="true"><use href="/shared/icons.svg#duel-calculator"></use></svg>
             <span data-i18n="bd_membership_2">NumeriDuel</span>
           </a>
-          <a href="https://boardduel.com/" class="sf-item">
+          <a href="https://www.boardduel.com/" class="sf-item">
             <svg class="duel-icon sf-emoji" aria-hidden="true"><use href="/shared/icons.svg#duel-chess"></use></svg>
             <span data-i18n="bd_membership_3">BoardDuel</span>
           </a>

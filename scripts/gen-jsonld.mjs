@@ -88,7 +88,7 @@ function buildVideoGame(slug, cfg, pageDesc, canonical) {
     '@context': 'https://schema.org',
     '@type': 'VideoGame',
     name: `${cfg.name} — BoardDuel`,
-    url: canonical || `https://boardduel.com/games/${slug}/`,
+    url: canonical || `https://www.boardduel.com/games/${slug}/`,
     description: pageDesc || cfg.desc,
     playMode: 'MultiPlayer',
     applicationCategory: 'BoardGame',
@@ -104,7 +104,7 @@ function buildVideoGame(slug, cfg, pageDesc, canonical) {
       availability: 'https://schema.org/InStock',
     },
     // 🔴 刻意不放aggregateRating —— 需先有真实评价功能，见文件头红线说明
-    publisher: { '@type': 'Organization', name: 'BoardDuel', url: 'https://boardduel.com/' },
+    publisher: { '@type': 'Organization', name: 'BoardDuel', url: 'https://www.boardduel.com/' },
   };
 
   // 🔴 image 只在文件真实存在时才写。
@@ -115,7 +115,7 @@ function buildVideoGame(slug, cfg, pageDesc, canonical) {
     const rebuilt = {};
     for (const [k, v] of Object.entries(obj)) {
       rebuilt[k] = v;
-      if (k === 'description') rebuilt.image = `https://boardduel.com/games/${slug}/og.jpg`;
+      if (k === 'description') rebuilt.image = `https://www.boardduel.com/games/${slug}/og.jpg`;
     }
     return rebuilt;
   }
@@ -128,8 +128,8 @@ function buildBreadcrumb(slug, cfg) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://boardduel.com/' },
-      { '@type': 'ListItem', position: 2, name: cfg.name, item: `https://boardduel.com/games/${slug}/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.boardduel.com/' },
+      { '@type': 'ListItem', position: 2, name: cfg.name, item: `https://www.boardduel.com/games/${slug}/` },
     ],
   };
 }
@@ -175,7 +175,7 @@ for (const [slug, cfg] of Object.entries(GAMES)) {
   // 🔴 同样只在文件真实存在时才补：og:image 指向 404 会让社交分享显示破图，
   // 且与 JSON-LD 保持一致（不存在就都不写）。
   if (!/property="og:image"/.test(html) && hasOgImage(slug)) {
-    const image = `https://boardduel.com/games/${slug}/og.jpg`;
+    const image = `https://www.boardduel.com/games/${slug}/og.jpg`;
     const m = /<meta property="og:description"[^>]*>/.exec(html);
     if (m) {
       const at = html.indexOf(m[0]) + m[0].length;

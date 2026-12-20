@@ -15,7 +15,7 @@ const S = {
 const b = await chromium.launch({ executablePath: EDGE, headless: true });
 for (const [g, sels] of Object.entries(S)) {
   const p = await b.newPage({ viewport: { width: 900, height: 1000 } });
-  await p.goto(`https://boardduel.com/games/${g}/?mode=ai&level=medium`, { waitUntil: 'load' });
+  await p.goto(`https://www.boardduel.com/games/${g}/?mode=ai&level=medium`, { waitUntil: 'load' });
   await p.waitForTimeout(2000);
   const out = {};
   for (const s of sels) out[s] = await p.locator(s).count();

@@ -14,9 +14,9 @@
  *   本脚本把同一矩阵推广到全部 Vite input 页面 + 404。
  *
  * 声明矩阵（沿用 public/about 先例，bare = zh-CN 默认）：
- *   zh-CN      → https://boardduel.com{path}
- *   en/ja/es/fr/de → https://boardduel.com{path}?lang=xx
- *   x-default  → https://boardduel.com{path}
+ *   zh-CN      → https://www.boardduel.com{path}
+ *   en/ja/es/fr/de → https://www.boardduel.com{path}?lang=xx
+ *   x-default  → https://www.boardduel.com{path}
  *
  * 刻意跳过（勿"补全"，各有理由）：
  *   · boardduel-build/sections/     构建碎片，非页面

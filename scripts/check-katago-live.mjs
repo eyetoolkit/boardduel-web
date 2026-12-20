@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const puppeteer = require('puppeteer-core');
 
-const ORIGIN = 'https://boardduel.com';
+const ORIGIN = 'https://www.boardduel.com';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const br = await puppeteer.launch({

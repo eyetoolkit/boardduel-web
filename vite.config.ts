@@ -134,8 +134,8 @@ export default defineConfig({
         // 🔴 必须注册进 rollupOptions.input，否则构建不产出页面（静默丢弃，无报错）。
         howtoCheckers: resolve(here, 'how-to-play/checkers/index.html'),
         howtoXiangqi: resolve(here, 'how-to-play/xiangqi/index.html'),
-        // 教师端已于 2026-12-19 三站同步下线：teacher/index.html 移出构建（源码保留归档），
-        // /teacher* 由 public/_redirects 301 回首页。
+        // 教师端已于 2026-12-19 三站同步下线：源页面已归档到 _archive/teacher/index.html，
+        // 不参与构建；/teacher* 由 public/_redirects 301 回首页。
         // 未上线的新棋盘：只在 beta 构建里产出页面（生产构建 = 无页面 + 无导航 + 不进 sitemap）
         ...(process.env.VITE_SHOW_BETA === '1' ? BETA_ONLY_INPUTS : {}),
       },

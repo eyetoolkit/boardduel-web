@@ -55,8 +55,8 @@ Board Duel（boardduel.com）是一个在线棋盘游戏平台，收录 8 款经
 
 ## 链接
 
-- 主页：https://boardduel.com/
-- 国际象棋：https://boardduel.com/games/chess/
-- 五子棋：https://boardduel.com/games/gomoku/
-- 排行榜：https://boardduel.com/rank/
-- Sitemap：https://boardduel.com/sitemap.xml
+- 主页：https://www.boardduel.com/
+- 国际象棋：https://www.boardduel.com/games/chess/
+- 五子棋：https://www.boardduel.com/games/gomoku/
+- 排行榜：https://www.boardduel.com/rank/
+- Sitemap：https://www.boardduel.com/sitemap.xml

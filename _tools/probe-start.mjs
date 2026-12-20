@@ -6,7 +6,7 @@ const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
 const g = process.argv[2] || 'gomoku';
 const browser = await chromium.launch({ executablePath: EDGE, headless: true });
 const page = await browser.newPage({ viewport: { width: 900, height: 1000 } });
-await page.goto(`https://boardduel.com/games/${g}/?mode=ai&level=medium`, { waitUntil: 'load' });
+await page.goto(`https://www.boardduel.com/games/${g}/?mode=ai&level=medium`, { waitUntil: 'load' });
 await page.waitForTimeout(2000);
 
 const info = await page.evaluate(() => {

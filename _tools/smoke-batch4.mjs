@@ -19,13 +19,13 @@
  *
  * 用法：
  *   node _tools/smoke-batch4.mjs [baseUrl]
- * 默认 https://boardduel.com（验线上）；传 http://localhost:5310 验本地 preview。
+ * 默认 https://www.boardduel.com（验线上）；传 http://localhost:5310 验本地 preview。
  */
 // ESM 不吃 NODE_PATH，直接指到 workspace 里的 index.mjs
 import { chromium } from 'file:///C:/Users/JIM/.workbuddy/binaries/node/workspace/node_modules/playwright-core/index.mjs';
 
 const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-const BASE = process.argv[2] || 'https://boardduel.com';
+const BASE = process.argv[2] || 'https://www.boardduel.com';
 
 /** 各游戏的落子热区：one-step 点一下就落子；two-step 先点子、再点出现的落点 */
 const GAMES = [

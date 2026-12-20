@@ -1,5 +1,5 @@
 Board Duel
-棋盘对战 · https://boardduel.com
+棋盘对战 · https://www.boardduel.com
 
 在线棋盘游戏平台，收录 10 款经典棋盘与棋类游戏，浏览器直接游玩，无需下载。
 支持与 AI 对战（多档难度）、创建房间邀请好友实时对战、随机匹配真实玩家。

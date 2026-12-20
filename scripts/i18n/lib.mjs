@@ -14,7 +14,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 export const LANGS = ['en', 'zh', 'ja', 'de', 'es', 'fr'];
-export const ORIGIN = 'https://boardduel.com';
+export const ORIGIN = 'https://www.boardduel.com';
 
 /** 归一化成键：压缩空白、去首尾。保留大小写与标点（译文需要原样语境）。 */
 export function norm(s) {

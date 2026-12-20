@@ -7,7 +7,7 @@ const sel = process.argv[3] || '.rv-cell[data-i]';
 const b = await chromium.launch({ executablePath: EDGE, headless: true });
 const p = await b.newPage({ viewport: { width: 900, height: 1000 } });
 p.on('pageerror', (e) => console.log('PAGEERR', String(e)));
-await p.goto(`https://boardduel.com/games/${g}/?mode=ai&level=medium`, { waitUntil: 'load' });
+await p.goto(`https://www.boardduel.com/games/${g}/?mode=ai&level=medium`, { waitUntil: 'load' });
 await p.waitForTimeout(2000);
 const n = await p.locator(sel).count();
 console.log(g, sel, 'count=', n);

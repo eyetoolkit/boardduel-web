@@ -30,7 +30,7 @@ game/<slug>              功能分支    <branch>.boardduel-web.pages.dev
 
 | 环境 | 分支 | 访问地址 | `VITE_SHOW_BETA` |
 |---|---|---|---|
-| 生产 | `main` | https://boardduel.com | 空（剔除 beta 游戏） |
+| 生产 | `main` | https://www.boardduel.com | 空（剔除 beta 游戏） |
 | 测试 | `beta` | https://beta.boardduel.com | `1` |
 | 预览 | `game/*` | https://<branch>.boardduel-web.pages.dev | `1` |
 
@@ -81,7 +81,7 @@ git checkout beta && git merge game/gomoku && git push
 # 3. 正式上线
 # 编辑 index.html：该游戏的 data-stage 改为 live
 git checkout main && git merge beta && git push
-# → https://boardduel.com 自动出现该游戏
+# → https://www.boardduel.com 自动出现该游戏
 ```
 
 **顺序不能反**：先 `main` 合并 `beta`（拿到代码），再改 `data-stage` 提交。

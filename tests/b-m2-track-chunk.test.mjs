@@ -2,7 +2,7 @@
 // 通过抓 boardduel.com 静态资源确认 teacher-track.js chunk 已生成 + 已加载到 HTML
 import assert from 'node:assert/strict';
 
-const BASE = 'https://boardduel.com';
+const BASE = 'https://www.boardduel.com';
 
 async function fetchText(url, timeoutMs = 25000) {
   const r = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });

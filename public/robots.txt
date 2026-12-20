@@ -44,7 +44,7 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-Sitemap: https://boardduel.com/sitemap.xml
-LLMs: https://boardduel.com/llms.txt
-LLMs-Full: https://boardduel.com/llms-full.txt
-AI: https://boardduel.com/ai.txt
+Sitemap: https://www.boardduel.com/sitemap.xml
+LLMs: https://www.boardduel.com/llms.txt
+LLMs-Full: https://www.boardduel.com/llms-full.txt
+AI: https://www.boardduel.com/ai.txt

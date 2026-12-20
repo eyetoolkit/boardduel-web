@@ -76,8 +76,8 @@ test('boardduel 主题：theme.js 三态切换与按钮注入', () => {
   }
 });
 
-test('boardduel 主题：teacher 页按钮与 initTheme 接入', () => {
-  const html = read('teacher/index.html');
+test('boardduel 主题：teacher 页按钮与 initTheme 接入（源页面已归档至 _archive/teacher/）', () => {
+  const html = read('_archive/teacher/index.html');
   assert.ok(/<meta name="theme-color" content="#F4F5F9" \/>/.test(html));
   assert.ok(html.includes('class="sb-theme"'));
   assert.ok(/localStorage\.getItem\(['"]bd-theme2['"]\)/.test(html));
