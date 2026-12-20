@@ -5,6 +5,8 @@
   <meta charset="utf-8">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F4F5F9">
+<script>(function(){try{var t=localStorage.getItem('bd-theme2');if(t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#0E0F1E');}}catch(e){}})();</script>
   <title data-i18n-title="title.auto.hc_关于BoardDuel_99451">About · Board Duel</title>
   <meta name="description" data-i18n="about.meta_desc" content="Board Duel: Real-time board game battles. Free to play, privacy-first, independent accounts.">
   <link rel="canonical" href="https://boardduel.com/about/">
@@ -38,10 +40,14 @@
     .container ul{margin:.4rem 0 .8rem 1.4rem}
     footer{margin-top:32px;border-top:1px solid var(--line);background:var(--card);padding:24px 0;text-align:center;color:var(--m);font-size:.8rem}
     @media(max-width:640px){.nav-in .links{display:none}}
+  
+    /* 暗色（html[data-theme="dark"] 由 /shared/theme.js + 各页早脚本切换；其余令牌由 tokens.css / brand-ds2.css 接管） */
+    html[data-theme="dark"]{ --p:#A5B4FC; --p-d:#C7D2FE; --p-l:#22243F; }
   </style>
   <link rel="stylesheet" href="/shared/tokens.css?v=v3">
   <link rel="stylesheet" href="/css/shared/brand-ds2.css?v=v2">
   <link rel="stylesheet" href="/shared/ui-kit.css?v=v1">
+  <link rel="stylesheet" href="/css/shared/theme-toggle.css?v=1">
 <script src="/i18n/i18n.js?v=70"></script>
   <link rel="manifest" href="/manifest.zh.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -145,5 +151,6 @@
   <script src="/shared/site-header.js?v=ds2-13"></script>
   <script src="/shared/sso-bridge.js?v=1" defer></script>
 <script src="/i18n/lang-switcher.js?v=40" defer></script>
+<script src="/shared/theme.js?v=1" data-key="bd-theme2" data-dark="#0E0F1E" defer></script>
 </body>
 </html>

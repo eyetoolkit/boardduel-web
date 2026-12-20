@@ -6,6 +6,8 @@
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F4F5F9">
+<script>(function(){try{var t=localStorage.getItem('bd-theme2');if(t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#0E0F1E');}}catch(e){}})();</script>
   <title>Blog · BoardDuel</title>
   <meta name="description" content="Notes on board games, brain training and picking the right game for you — from the BoardDuel team.">
   <link rel="canonical" href="https://boardduel.com/blog/">
@@ -42,6 +44,21 @@
     .post p{margin:0;color:#3C4653;font-size:15px}
     .meta{font-size:13px;color:#68727f;margin-top:10px}
     .empty{color:#68727f;font-size:15px;padding:28px 0}
+  
+    /* 暗色（html[data-theme="dark"] 由 /shared/theme.js + 本页早脚本切换） */
+    html[data-theme="dark"] body{ background:#12131F; color:#E8EAF4; }
+    html[data-theme="dark"] .nav{ background:#1A1B2E; border-bottom-color:#2D2E48; }
+    html[data-theme="dark"] .nav-brand{ color:#F2F3FA; }
+    html[data-theme="dark"] .nav-brand b{ color:#818CF8; }
+    html[data-theme="dark"] .nav-links a{ color:#B4B9D6; }
+    html[data-theme="dark"] .nav-links a:hover{ color:#A5B4FC; }
+    html[data-theme="dark"] h1{ color:#F2F3FA; }
+    html[data-theme="dark"] .lede, html[data-theme="dark"] .post p{ color:#B4B9D6; }
+    html[data-theme="dark"] .breadcrumb, html[data-theme="dark"] .breadcrumb a,
+    html[data-theme="dark"] .meta, html[data-theme="dark"] .empty{ color:#9AA0BC; }
+    html[data-theme="dark"] .post{ background:#1A1B2E; border-color:#2D2E48; color:#E8EAF4; }
+    html[data-theme="dark"] .post h2{ color:#F2F3FA; }
+    html[data-theme="dark"] .post:hover{ border-color:#818CF8; }
   </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -55,6 +72,7 @@
 <!-- analytics-bootstrap (Phase0) -->
 <link rel="stylesheet" href="/shared/consent.css?v=ph0-1">
 <script src="/shared/analytics.js?v=ph0-1" defer></script>
+<link rel="stylesheet" href="/css/shared/theme-toggle.css?v=1">
 </head>
 <body>
   <nav class="nav">
@@ -87,5 +105,6 @@
     </a>
 
   </div>
+<script src="/shared/theme.js?v=1" data-key="bd-theme2" data-dark="#0E0F1E" defer></script>
 </body>
 </html>

@@ -208,3 +208,27 @@ html body.home-v2 {
 .bd-xcard:hover{border-color:var(--brand,#7C3AED);box-shadow:0 4px 16px rgba(124,58,237,.12);transform:translateY(-1px)}
 .bd-xcard strong{font-family:'Space Grotesk',system-ui,sans-serif;font-size:14px}
 .bd-xcard span{font-size:12px;color:var(--muted);line-height:1.45}
+
+/* ── 主题切换按钮（.sb-theme，由 src/theme.ts 的 initTheme 绑定；本页未加载 chrome.css 故自带样式） ── */
+.sb-theme {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--card);
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 1;
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+.sb-theme:hover { color: var(--ink); border-color: var(--violet); }
+.sb-theme svg { display: block; }
+[data-theme="dark"] .sb-theme { color: var(--amber); }
+[data-theme="dark"] .sb-theme:hover { color: var(--ink); border-color: var(--violet); }
+/* 暗色对比度收尾：亮紫底/亮墨底上的文字改深色 */
+[data-theme="dark"] .tab.on { color: #15121F; }
+[data-theme="dark"] .toast { background: var(--ink); color: #15121F; }

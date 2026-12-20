@@ -1,0 +1,40 @@
+/* ============================================================
+ * BoardDuel · 静态内容页主题切换按钮（.sb-theme）
+ * 与 SPA 页 src/styles/chrome.css 的 .sb-theme 同尺寸（44×44）与手感。
+ * ============================================================ */
+.sb-theme {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border, #E3E6F0);
+  border-radius: 11px;
+  background: var(--surface, #FFFFFF);
+  color: var(--text-muted, #5B6079);
+  cursor: pointer;
+  line-height: 1;
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+.sb-theme:hover {
+  color: var(--text, #1E1B39);
+  border-color: var(--border-strong, #C7CBEE);
+}
+.sb-theme svg { display: block; }
+html[data-theme="dark"] .sb-theme {
+  background: var(--surface, #1A1B2E);
+  border-color: var(--border, #2D2E48);
+  color: var(--amber, #FBBF24);
+}
+html[data-theme="dark"] .sb-theme:hover {
+  color: var(--text-strong, #F2F3FA);
+  border-color: var(--brand-text, #A5B4FC);
+}
+/* 老页 nav .links 里与文字链接并排时的垂直居中 */
+nav .links .sb-theme,
+nav .nav-links .sb-theme { margin-left: 6px; }
+@media (max-width: 640px) {
+  /* 与老页 .links 的移动端隐藏规则一致，但按钮保留可点（由主题脚本注入到 nav） */
+  nav .links .sb-theme { margin-left: auto; }
+}

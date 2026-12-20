@@ -1,3 +1,5 @@
+import { initTheme } from '../theme';
+
 interface Board { code: string; link: string; game: string; }
 interface Session { game: string; clock: string | null; boards: Board[]; }
 
@@ -19,7 +21,6 @@ const MAX_BOARDS = 16;
 interface BoardMeta { status?: unknown; winner?: unknown }
 const liveState = new Map<string, { status: string; winner: string | null }>();
 const cellByCode = new Map<string, HTMLElement>();
-let pollTimer: number | undefined;
 let pollBusy = false;
 
 function $(id: string): HTMLElement {
@@ -307,6 +308,7 @@ async function buildSession(): Promise<void> {
 }
 
 function init(): void {
+  initTheme();
   document.querySelectorAll<HTMLButtonElement>('.tab').forEach((b) => {
     b.addEventListener('click', () => setTab(b.dataset.tab || 'session'));
   });
@@ -330,7 +332,7 @@ function init(): void {
   // 隐私开关：勾选才显示胜方；切换即时重绘角标
   $('showResults').addEventListener('change', () => renderLive());
   // 每 5s 轮询盘位进度（仅投影 tab 可见时真正发请求）
-  pollTimer = window.setInterval(() => void pollLive(), 5000);
+  window.setInterval(() => void pollLive(), 5000);
   void pollLive();
 }
 
