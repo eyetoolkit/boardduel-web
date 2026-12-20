@@ -406,7 +406,7 @@ function aiMove(): void {
 }
 
 /* ====================== 终局 ====================== */
-function finish(winner: CPlayer | 0): void {
+function finish(winner: CPlayer | 0, resignRole: 'me' | 'opp' | null = null): void {
   // 🔴 2026-10-23：联机下"我是否获胜"必须按本方座位换算颜色，不能假定自己是红。
   //   座位 0=红(1) / 座位 1=黑(2)（与 onlineMyTurn 同口径）；ai/pass 模式本方恒红。
   //   修复前 className/音效/分享快照全按 winner===HUMAN 判 —— 坐黑方的玩家
@@ -422,17 +422,20 @@ function finish(winner: CPlayer | 0): void {
     });
   }
   let verdict: string;
-  if (winner === 0) verdict = window.t('bi.draw');
+  if (resignRole) verdict = resignRole === 'me' ? window.t('bj.you_resigned') : window.t('bj.opp_resigned');
+  else if (winner === 0) verdict = window.t('bi.draw');
   else if (state.mode === 'ai') verdict = iWin ? window.t('bi.you_win') : window.t('bi.ai_wins');
   else verdict = winner === HUMAN ? window.t('bg.bg_checkers_red_wins') : window.t('bg.bg_checkers_black_wins');
 
   const red = countPieces(state.board, 1);
   const black = countPieces(state.board, 2);
+  // 认输按「谁点的认输」定胜负样式：己方认输 is-loss，对方认输 is-win（pass 模式本机认输同样 is-loss）
+  const effectiveWin = resignRole ? resignRole === 'opp' : iWin;
   endVerdict.textContent = verdict;
-  endVerdict.className = 'go-end-verdict ' + (winner === 0 ? 'is-draw' : (iWin ? 'is-win' : 'is-loss'));
+  endVerdict.className = 'go-end-verdict ' + (winner === 0 && !resignRole ? 'is-draw' : (effectiveWin ? 'is-win' : 'is-loss'));
   endLine.textContent = `${window.t('bg.bg_checkers_pieces')} ${red} · ${black}`;
-  snapshotResult(iWin);   // 终局快照给「分享结果」卡片
-  playSfx(iWin ? 'win' : winner === 0 ? 'place' : 'lose');
+  snapshotResult(effectiveWin);   // 终局快照给「分享结果」卡片
+  playSfx(effectiveWin ? 'win' : winner === 0 && !resignRole ? 'place' : 'lose');
   toast(verdict);
   if (endScreenTimer) window.clearTimeout(endScreenTimer);
   endScreenTimer = window.setTimeout(() => {
@@ -652,7 +655,7 @@ function resign(): void {
   stopTimer(state.timer);
   finish(state.mode === 'online'
     ? (state.player === 1 ? 2 : 1)
-    : state.mode === 'ai' ? ENGINE : (state.player === HUMAN ? ENGINE : HUMAN));
+    : state.mode === 'ai' ? ENGINE : (state.player === HUMAN ? ENGINE : HUMAN), 'me');
 }
 undoBtn.addEventListener('click', undo);
 resignBtn.addEventListener('click', resign);
@@ -791,7 +794,12 @@ function handleWs(msg: OnlineMsg): void {
       : winnerSeat !== null
         ? (winnerSeat === 0 ? 1 : 2) as CPlayer
         : 0;
-    finish(winner);
+    // 认输终局：按座位判谁点的认输，结算文案统一成 You resigned / Opponent resigned
+    let resignRole: 'me' | 'opp' | null = null;
+    if (!go.draw && go.reason === 'resign' && winnerSeat !== null && state.myIdx !== null) {
+      resignRole = winnerSeat === state.myIdx ? 'opp' : 'me';
+    }
+    finish(winner, resignRole);
   }
 }
 
