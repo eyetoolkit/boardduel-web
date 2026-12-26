@@ -12,6 +12,7 @@
  */
 
 import { initTheme } from './theme';
+import { initViewTransitions } from './shared/view-transition';
 
 let wired = false;
 
@@ -20,6 +21,7 @@ export function wireLobbyChrome(): void {
   wired = true;
 
   initTheme();
+  initViewTransitions();
 
   const burger = document.getElementById('burger') as HTMLButtonElement | null;
   const overlay = document.getElementById('overlay');
