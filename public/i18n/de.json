@@ -2809,5 +2809,12 @@
     "text": "Wir verwenden Cookies für anonyme Analysen zur Verbesserung der Website. Ohne Ihre Einwilligung wird nichts erfasst.",
     "reject": "Ablehnen",
     "accept": "Akzeptieren"
+  },
+  "arena": {
+    "sound": "Ton",
+    "reducedMotion": "Bewegung reduzieren",
+    "fullscreen": "Vollbild",
+    "rules": "Spielanleitung",
+    "exitGame": "Partie verlassen"
   }
 }

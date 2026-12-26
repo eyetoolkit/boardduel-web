@@ -1,0 +1,115 @@
+/* Arena 对局通用外壳组件：Dock 纵向按钮、状态点、Bottom Sheet 行与开关
+ * 由 src/shared/arena-match.ts 直接 import，随挂载该外壳的游戏按需打包 */
+.arena-dock-btn {
+  flex-direction: column;
+  gap: 3px;
+  min-height: 52px;
+  min-width: 58px;
+  padding: 5px 14px;
+}
+.arena-dock-ico { display: inline-flex; line-height: 0; }
+.arena-dock-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.15;
+  max-width: 92px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.arena-hud[hidden],
+.arena-dock[hidden],
+.arena-ambient[hidden] { display: none !important; }
+
+.arena-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--arena-accent);
+  flex: none;
+}
+.arena-hud-status-text {
+  display: inline-block;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arena-sheet-backdrop { animation: arena-backdrop-in var(--arena-dur-fade) ease; }
+@keyframes arena-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.arena-sheet-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.arena-sheet-item {
+  appearance: none;
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  margin: 0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .07);
+  color: var(--arena-text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--arena-dur-fade) ease, transform var(--arena-dur-press) var(--arena-ease-press);
+}
+.arena-sheet-item:hover { background: rgba(255, 255, 255, .09); }
+.arena-sheet-item:active { transform: scale(.98); }
+.arena-sheet-item.is-danger { color: var(--arena-danger); }
+.arena-sheet-item-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.arena-sheet-item-main > span:last-child { overflow-wrap: anywhere; }
+
+.arena-switch {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  flex: none;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .18);
+  transition: background-color var(--arena-dur-fade) ease;
+}
+.arena-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  transition: transform var(--arena-dur-press) var(--arena-ease-press);
+}
+.arena-sheet-item.is-on .arena-switch { background: var(--arena-accent); }
+.arena-sheet-item.is-on .arena-switch-knob { transform: translateX(18px); }
+
+@keyframes arena-sheet-enter {
+  from { opacity: 0; transform: translate(-50%, 14px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.arena-sheet { animation: arena-sheet-enter var(--arena-dur-fade) var(--arena-ease-spring); }
+
+@media (prefers-reduced-motion: reduce) {
+  .arena-sheet, .arena-sheet-backdrop { animation: none !important; }
+  .arena-sheet-item, .arena-switch, .arena-switch-knob { transition: none !important; }
+}
+html[data-motion="reduced"] .arena-sheet,
+html[data-motion="reduced"] .arena-sheet-backdrop { animation: none !important; }
+html[data-motion="reduced"] .arena-sheet-item,
+html[data-motion="reduced"] .arena-switch,
+html[data-motion="reduced"] .arena-switch-knob { transition: none !important; }
+
+@media (max-width: 640px) {
+  .arena-dock-btn { padding: 5px 10px; min-width: 56px; flex: 1 1 0; }
+  .arena-hud-status-text { max-width: 128px; }
+}

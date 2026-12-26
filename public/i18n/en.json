@@ -2809,5 +2809,12 @@
     "text": "We use cookies for anonymous analytics to improve the site. Nothing is tracked without your consent.",
     "reject": "Reject",
     "accept": "Accept"
+  },
+  "arena": {
+    "sound": "Sound",
+    "reducedMotion": "Reduce motion",
+    "fullscreen": "Fullscreen",
+    "rules": "How to play",
+    "exitGame": "Leave game"
   }
 }

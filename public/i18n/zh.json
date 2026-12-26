@@ -2807,5 +2807,12 @@
     "text": "我们使用 Cookie 进行匿名分析以改进网站。未经您的同意，我们不会追踪任何内容。",
     "reject": "拒绝",
     "accept": "接受"
+  },
+  "arena": {
+    "sound": "音效",
+    "reducedMotion": "减少动态",
+    "fullscreen": "全屏",
+    "rules": "玩法规则",
+    "exitGame": "退出对局"
   }
 }

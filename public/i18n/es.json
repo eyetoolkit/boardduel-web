@@ -2809,5 +2809,12 @@
     "text": "Usamos cookies para análisis anónimos y mejorar el sitio. No se rastrea nada sin tu consentimiento.",
     "reject": "Rechazar",
     "accept": "Aceptar"
+  },
+  "arena": {
+    "sound": "Sonido",
+    "reducedMotion": "Reducir movimiento",
+    "fullscreen": "Pantalla completa",
+    "rules": "Cómo jugar",
+    "exitGame": "Salir de la partida"
   }
 }

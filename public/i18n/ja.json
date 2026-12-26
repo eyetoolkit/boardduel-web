@@ -2808,5 +2808,12 @@
     "text": "サイト改善のため、匿名の分析に Cookie を使用します。同意がない限り、いかなる追跡も行いません。",
     "reject": "拒否",
     "accept": "同意する"
+  },
+  "arena": {
+    "sound": "サウンド",
+    "reducedMotion": "視覚効果を減らす",
+    "fullscreen": "フルスクリーン",
+    "rules": "ルール",
+    "exitGame": "対局を終了"
   }
 }
