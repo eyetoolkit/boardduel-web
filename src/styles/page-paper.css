@@ -143,19 +143,19 @@ body.home-v2 .pp-row.mine { background: #EEF0FB; border-color: var(--indigo-hove
 body.home-v2 .pp-row .pos {
   font-family: var(--disp); font-weight: 700; min-width: 44px; font-size: 1.05rem; color: var(--indigo);
 }
-body.home-v2 .pp-row .pos.top { color: var(--ember); }
+body.home-v2 .pp-row .pos.top { color: #92400E; } /* AA on white & #EEF0FB .mine row (amber-800; was --ember 2.14:1) */
 body.home-v2 .pp-row .name { flex: 1; font-weight: 600; font-size: .94rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body.home-v2 .pp-row .sub { color: var(--mute); font-size: .82rem; min-width: 62px; text-align: right; }
 body.home-v2 .pp-row .val { font-family: var(--disp); font-weight: 700; min-width: 72px; text-align: right; }
 body.home-v2 .pp-row .tier { font-weight: 700; font-size: .84rem; }
 
-/* 段位色（Elo tier） */
-body.home-v2 .t-bronze { color: #B4693A; }
-body.home-v2 .t-silver { color: #7C8B95; }
-body.home-v2 .t-gold   { color: #C08A1E; }
-body.home-v2 .t-plat   { color: #0FA3A8; }
-body.home-v2 .t-diamond{ color: #6366F1; }
-body.home-v2 .t-master { color: #4F46E5; }
+/* 段位色（Elo tier）— 亮色对白底与 .mine #EEF0FB 底均 ≥4.8:1（WCAG AA） */
+body.home-v2 .t-bronze { color: #96522A; }
+body.home-v2 .t-silver { color: #5B6B78; }
+body.home-v2 .t-gold   { color: #8A5C00; }
+body.home-v2 .t-plat   { color: #0D7478; }
+body.home-v2 .t-diamond{ color: #4F46E5; }
+body.home-v2 .t-master { color: #6D28D9; }
 
 /* 筛选器 */
 body.home-v2 .pp-filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 18px 0 12px; }
@@ -229,6 +229,10 @@ html[data-theme="dark"] body.home-v2 .pp-cell.opp { background: var(--ink3); col
 html[data-theme="dark"] body.home-v2 .pp-select { background: var(--ink2); }
 html[data-theme="dark"] body.home-v2 .pp-cta.ghost { background: var(--ink2); }
 html[data-theme="dark"] body.home-v2 .pp-buy { background: var(--ink3); }
-html[data-theme="dark"] body.home-v2 .t-bronze { color: #D08A5A; }
+html[data-theme="dark"] body.home-v2 .pos.top { color: #F59E0B; }
+html[data-theme="dark"] body.home-v2 .t-bronze { color: #E5A37A; }
+html[data-theme="dark"] body.home-v2 .t-silver { color: #B8C4CE; }
 html[data-theme="dark"] body.home-v2 .t-gold { color: #E0B44A; }
-html[data-theme="dark"] body.home-v2 .t-master { color: #A5B4FC; }
+html[data-theme="dark"] body.home-v2 .t-plat { color: #3EC8CC; }
+html[data-theme="dark"] body.home-v2 .t-diamond { color: #A5B4FC; }
+html[data-theme="dark"] body.home-v2 .t-master { color: #C4B5FD; }
