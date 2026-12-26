@@ -48,7 +48,7 @@ test('T4: 首页海报化保留 sf-cross / UTM / sb-theme / theme-color / link �
   for (const g of [...GAMES, 'featured-chess']) {
     assert.ok(html.includes(`/src/assets/arena/posters/${g}.webp`), `首页未引用 ${g}.webp`);
   }
-  assert.ok(html.includes('dictVersion:90'));
+  assert.ok(html.includes('dictVersion:91'));
   for (const ent of ['&#11088;', '&#127942;', '&#129689;', '🔒 Privacy', '🤝 Play', '⚡ Free']) {
     assert.ok(!html.includes(ent), `首页仍残留铬层 emoji: ${ent}`);
   }
@@ -69,7 +69,7 @@ test('T4: Chess 大厅海报化与模式卡/跨站契约保留', () => {
     assert.ok(html.includes(`data-mode="${m}"`) || (m === 'random' && html.includes('class="mode soon"')), `缺少模式 ${m}`);
   }
   assert.equal((html.match(/class="mode[ "]/g) || []).length, 6, '模式卡必须为 6 项');
-  assert.ok(html.includes('dictVersion:90'));
+  assert.ok(html.includes('dictVersion:91'));
 });
 
 test('T4: arena-lobby.css 安全约束与低动效双通道', () => {
