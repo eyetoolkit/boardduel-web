@@ -1235,7 +1235,7 @@ arenaShell = mountArenaShell({
       id: 'resign',
       icon: 'flag',
       danger: true,
-      label: () => (resignBtn.textContent || '').trim() || window.t('bj.resign'),
+      label: () => (resignBtn.classList.contains('is-confirm') ? window.t('bj.confirm_resign') : window.t('bj.resign')),
       hidden: () => state.over || state.reviewAt !== null,
       onSelect: () => { resignBtn.click(); arenaShell?.sync(); },
     },

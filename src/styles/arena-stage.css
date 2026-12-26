@@ -170,16 +170,16 @@ html[data-arena="match"] body.home-v2 .bd-board-wrap svg {
   display: block;
 }
 html[data-arena="match"] .ch-board {
-  --ch-plate: #B89268;
-  --ch-light: #F0DFC4;
-  --ch-dark: #C2986B;
+  --ch-plate: #9C6332;
+  --ch-light: #DFB77E;
+  --ch-dark: #A9713D;
   --ch-grid: rgba(70, 45, 20, .16);
   --ch-last: rgba(245, 158, 11, .58);
   --ch-sel-fill: rgba(250, 204, 21, .42);
   --ch-sel-stroke: #B45309;
-  --ch-w-body: #FFFDF7;
-  --ch-w-edge: #2A2118;
-  --ch-b-body: #1B1F33;
+  --ch-w-body: #FFFFFF;
+  --ch-w-edge: #1E1B39;
+  --ch-b-body: #161827;
   --ch-b-edge: rgba(255, 255, 255, .68);
 }
 
@@ -352,8 +352,15 @@ html[data-arena="match"] .duel-consent .dc-text { color: var(--arena-text-muted)
 html[data-arena="match"] .duel-consent .dc-actions button { min-height: 36px; padding: 6px 12px !important; font-size: 12px !important; }
 
 @media (max-height: 520px) {
-  html[data-arena="match"] body.home-v2 .go-clock { min-height: 44px !important; padding: 4px 10px !important; }
-  html[data-arena="match"] body.home-v2 .go-clock-who { font-size: 0.64rem !important; }
-  html[data-arena="match"] body.home-v2 .go-clock-time { font-size: 0.95rem !important; }
-  html[data-arena="match"] body.home-v2 #ch-match:not([hidden]) { gap: 6px !important; }
+  html[data-arena="match"] body.home-v2 .go-clock { min-height: 40px !important; padding: 3px 10px !important; }
+  html[data-arena="match"] body.home-v2 .go-clock-who { font-size: 0.62rem !important; }
+  html[data-arena="match"] body.home-v2 .go-clock-time { font-size: 0.9rem !important; }
+  html[data-arena="match"] body.home-v2 .go-clocks { gap: 8px !important; }
+  html[data-arena="match"] body.home-v2 #ch-match:not([hidden]) { gap: 4px !important; }
+  html[data-arena="match"] body.home-v2 .bd-board-wrap {
+    width: min(calc(100vw - 24px - var(--arena-safe-left) - var(--arena-safe-right)), calc(100dvh - 202px - var(--arena-safe-top) - var(--arena-safe-bottom))) !important;
+    max-width: 100% !important;
+    max-height: calc(100dvh - 202px - var(--arena-safe-top) - var(--arena-safe-bottom)) !important;
+  }
+  html[data-arena="match"] body.home-v2 .arena-dock-btn { min-height: 46px; padding-top: 3px; padding-bottom: 3px; }
 }
