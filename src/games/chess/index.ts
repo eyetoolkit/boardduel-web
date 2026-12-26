@@ -2,7 +2,11 @@ import { decideEscapeAction, runEscapeLeave } from '../../shared/esc-leave';
 import '../../styles/arena-tokens.css';
 import '../../styles/arena-skin.css';
 import '../../styles/arena-ios-feel.css';
-import { applyMotionPref } from '../../shared/motion-pref';
+import { applyMotionPref, getMotionPref, setMotionPref } from '../../shared/motion-pref';
+import { setArenaMode } from '../../shared/arena-mode';
+import { mountArenaShell, type ArenaSheetItem } from '../../shared/arena-match';
+import '../../styles/arena-shell.css';
+import '../../styles/arena-stage.css';
 
 applyMotionPref();
 /**
@@ -104,6 +108,8 @@ const leaveClose = document.getElementById('ch-leave-close') as HTMLButtonElemen
 const leaveStay = document.getElementById('ch-leave-stay') as HTMLButtonElement;
 const leaveYes = document.getElementById('ch-leave-yes') as HTMLButtonElement;
 const backLobbyBtn = document.getElementById('ch-back-lobby') as HTMLButtonElement;
+let arenaShell: ReturnType<typeof mountArenaShell> | null = null;
+let arenaExiting = false;
 const clockMeTime = document.getElementById('go-clock-me-time') as HTMLElement;
 const clockMeCard = document.getElementById('go-clock-me') as HTMLElement;
 const clockOppCard = document.getElementById('go-clock-opp') as HTMLElement;
@@ -968,6 +974,9 @@ window.addEventListener('popstate', () => {
 
 function exitMatchToLobby(): void {
   leaveCard.hidden = true;
+  arenaExiting = true;
+  arenaShell?.closeSheet({ restoreFocus: false });
+  setArenaMode(null, document, window);
   cancelAiMove();
   resetReplayUI();
   leaveRoom();
@@ -1059,6 +1068,7 @@ function showScreen(s: 'match' | 'end'): void {
   endEl.hidden = s !== 'end';
   if (s === 'match') document.body.classList.add('bd-in-match');
   else document.body.classList.remove('bd-in-match');
+  arenaShell?.sync();
   render();
 }
 
@@ -1066,6 +1076,7 @@ function showScreen(s: 'match' | 'end'): void {
  * 新局
  * ====================== */
 function newGame(): void {
+  arenaExiting = false;
   cancelAiMove();
   resetReplayUI();
   // 再战/悔棋/退出都可能发生在升变选择器开着时，必须一并收掉，
@@ -1173,6 +1184,114 @@ window.addEventListener('touchstart', keepAlive, { capture: true, passive: true 
 window.addEventListener('mousedown', keepAlive, { capture: true, passive: true });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) unlockSfx(); });
 refreshSoundBtn();
+
+const openArenaLeaveCard = () => {
+  if (arenaShell?.isSheetOpen()) arenaShell.closeSheet({ restoreFocus: false });
+  leaveCard.hidden = false;
+  leaveStay.focus({ preventScroll: true });
+};
+
+arenaShell = mountArenaShell({
+  isActive: () => !arenaExiting && (!matchEl.hidden || !endEl.hidden),
+  isMatchScreen: () => !matchEl.hidden,
+  statusText: () => (turnEl.textContent || '').trim(),
+  onBack: () => {
+    if (state.over) { exitMatchToLobby(); return; }
+    openArenaLeaveCard();
+  },
+  sheetTitle: () => window.t('common.settings'),
+  labels: {
+    back: () => window.t('common.back'),
+    more: () => window.t('common.settings'),
+    close: () => window.t('common.close'),
+    hudRegion: () => window.t('common.settings'),
+    dockRegion: () => window.t('common.settings'),
+  },
+  dockItems: [
+    {
+      id: 'undo',
+      icon: 'undo',
+      label: () => window.t('common.undo'),
+      hidden: () => undoBtn.hidden || state.reviewAt !== null,
+      disabled: () => state.mode === 'online' || state.over || state.history.length === 0,
+      onSelect: () => undoBtn.click(),
+    },
+    {
+      id: 'level',
+      icon: 'bot',
+      label: () => window.t('bg.bg_chess_level'),
+      hidden: () => levelBtn.hidden || state.reviewAt !== null,
+      disabled: () => state.over,
+      onSelect: () => levelBtn.click(),
+    },
+    {
+      id: 'replay',
+      icon: 'rotate',
+      label: () => window.t('bg.bg_chess_replay'),
+      disabled: () => state.moves.length === 0 || state.reviewAt !== null,
+      onSelect: () => replayBtn.click(),
+    },
+    {
+      id: 'resign',
+      icon: 'flag',
+      danger: true,
+      label: () => (resignBtn.textContent || '').trim() || window.t('bj.resign'),
+      hidden: () => state.over || state.reviewAt !== null,
+      onSelect: () => { resignBtn.click(); arenaShell?.sync(); },
+    },
+  ],
+  sheetItems: (): ArenaSheetItem[] => {
+    const items: ArenaSheetItem[] = [
+      {
+        id: 'sound',
+        icon: sfxOn() ? 'soundOn' : 'soundOff',
+        label: () => window.t('arena.sound'),
+        checked: sfxOn(),
+        closeOnSelect: false,
+        onSelect: () => soundBtn.click(),
+      },
+      {
+        id: 'motion',
+        icon: 'motion',
+        label: () => window.t('arena.reducedMotion'),
+        checked: getMotionPref() === 'reduced',
+        closeOnSelect: false,
+        onSelect: () => setMotionPref(getMotionPref() === 'reduced' ? 'full' : 'reduced'),
+      },
+    ];
+    if (document.fullscreenEnabled) {
+      items.push({
+        id: 'fullscreen',
+        icon: 'fullscreen',
+        label: () => window.t('arena.fullscreen'),
+        checked: Boolean(document.fullscreenElement),
+        closeOnSelect: false,
+        onSelect: () => {
+          if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+          else document.documentElement.requestFullscreen().catch(() => {});
+        },
+      });
+    }
+    items.push(
+      {
+        id: 'rules',
+        icon: 'rules',
+        label: () => window.t('arena.rules'),
+        onSelect: () => window.open('/how-to-play/chess/', '_blank', 'noopener,noreferrer'),
+      },
+      {
+        id: 'exit',
+        icon: 'exit',
+        label: () => window.t('arena.exitGame'),
+        danger: true,
+        restoreFocus: false,
+        onSelect: openArenaLeaveCard,
+      },
+    );
+    return items;
+  },
+});
+
 wireLobbyChrome();
 
 document.addEventListener('keydown', (e) => {
@@ -1189,9 +1308,9 @@ document.addEventListener('keydown', (e) => {
         over: state.over,
         inReplay: state.reviewAt !== null,
         leaveCardOpen: !leaveCard.hidden,
-        otherModalOpen: !levelCard.hidden,
+        otherModalOpen: !levelCard.hidden || (arenaShell ? arenaShell.isSheetOpen() : false),
       }),
-      { leaveCard, leaveStay: leaveStay, closeOtherModal: () => { levelCard.hidden = true; } },
+      { leaveCard, leaveStay: leaveStay, closeOtherModal: () => { levelCard.hidden = true; arenaShell?.closeSheet(); } },
     );
     if (handled) e.preventDefault();
   }
