@@ -1,3 +1,17 @@
+import '../../styles/arena-tokens.css';
+import '../../styles/arena-skin.css';
+import '../../styles/arena-ios-feel.css';
+import { applyMotionPref } from '../../shared/motion-pref';
+import { setArenaMode } from '../../shared/arena-mode';
+import { mountBoardArenaShell } from '../../shared/arena-board-shell';
+import '../../styles/arena-shell.css';
+import '../../styles/arena-board-stage.css';
+
+applyMotionPref();
+
+let arenaShell: ReturnType<typeof mountBoardArenaShell> | null = null;
+let arenaExiting = false;
+
 import { decideEscapeAction, runEscapeLeave } from '../../shared/esc-leave';
 /**
  * BoardDuel · Xiangqi (中国象棋, 9×10) · arena 范式拷贝（2026-10-04）
@@ -813,6 +827,9 @@ window.addEventListener('popstate', () => {
 
 function exitMatchToLobby(): void {
   leaveCard.hidden = true;
+  arenaExiting = true;
+  arenaShell?.closeSheet({ restoreFocus: false });
+  setArenaMode(null, document, window);
   cancelAiMove();
   resetReplayUI();
   leaveRoom();
@@ -885,12 +902,14 @@ function showScreen(s: 'match' | 'end'): void {
   if (s === 'match') document.body.classList.add('bd-in-match');
   else document.body.classList.remove('bd-in-match');
   render();
+  arenaShell?.sync();
 }
 
 /* ======================
  * 新局
  * ====================== */
 function newGame(): void {
+  arenaExiting = false;
   cancelAiMove();
   resetReplayUI();
   state.gs = createGame();
@@ -1092,6 +1111,60 @@ const xqCoord = (i: number): string => 'abcdefghi'[i % 9] + String(Math.floor(i 
  * 棋谱导出（2026-10-24 第四批）
  * 中国象棋暂无 SGF/PGN 标准方言，导出编号着法文本：列 a-i（自左）、行 0-9（自上）。
  * ====================== */
+/* ── T5 Arena 沉浸对局外壳：原按钮仅 el.click() 代理，原 DOM / i18n / Esc 契约不动 ── */
+const openArenaLeaveCard = () => {
+  if (arenaShell?.isSheetOpen()) arenaShell.closeSheet({ restoreFocus: false });
+  leaveCard.hidden = false;
+  leaveStay.focus({ preventScroll: true });
+};
+
+arenaShell = mountBoardArenaShell({
+  isActive: () => !arenaExiting && (!matchEl.hidden || !endEl.hidden),
+  isMatchScreen: () => !matchEl.hidden && state.reviewAt === null,
+  statusText: () => (turnEl.textContent || '').trim(),
+  onBack: () => {
+    if (state.over) { exitMatchToLobby(); return; }
+    openArenaLeaveCard();
+  },
+  soundBtn,
+  rulesUrl: '/how-to-play/xiangqi/',
+  openLeaveCard: openArenaLeaveCard,
+  dockItems: [
+    {
+      id: 'undo',
+      icon: 'undo',
+      label: () => window.t('common.undo'),
+      hidden: () => undoBtn.hidden || state.reviewAt !== null,
+      disabled: () => state.over || state.history.length === 0,
+      onSelect: () => undoBtn.click(),
+    },
+    {
+      id: 'level',
+      icon: 'bot',
+      label: () => window.t('bg.bg_xq_level'),
+      hidden: () => levelBtn.hidden || state.reviewAt !== null,
+      disabled: () => state.over,
+      onSelect: () => levelBtn.click(),
+    },
+    {
+      id: 'replay',
+      icon: 'rotate',
+      label: () => window.t('bg.bg_xq_replay'),
+      hidden: () => replayBtn.hidden || state.reviewAt !== null,
+      disabled: () => state.moves.length === 0 || (state.mode === 'online' && !state.over),
+      onSelect: () => replayBtn.click(),
+    },
+    {
+      id: 'resign',
+      icon: 'flag',
+      danger: true,
+      label: () => (resignBtn.classList.contains('is-confirm') ? window.t('bj.confirm_resign') : window.t('bj.resign')),
+      hidden: () => state.over || state.reviewAt !== null,
+      onSelect: () => { resignBtn.click(); arenaShell?.sync(); },
+    },
+  ],
+});
+
 mountExportButton({
   game: 'xiangqi',
   ext: 'txt',
