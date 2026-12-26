@@ -12,6 +12,7 @@
  */
 
 import { wireLobbyChrome } from '../lobby-chrome';
+import '../styles/arena-lobby.css';
 
 const SHOW_BETA = import.meta.env.VITE_SHOW_BETA === '1';
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;

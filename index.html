@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:89,fallback:"en"};</script>
+  <script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:90,fallback:"en"};</script>
   <script src="/i18n/i18n.js?v=70"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -134,40 +134,62 @@
 <!-- ═══════════ 主区 ═══════════ -->
 <main class="main">
 
-  <!-- 游戏墙：首屏。未上线的板子由 vite filter-stage 在构建期剔除 -->
-  <section class="wall" id="games" aria-label="All boards">
+  <!-- T4 Featured 主海报：全出血深底图 + HTML 文字叠层（无 data-stage） -->
+  <section class="arena-feature" aria-label="Featured game">
     <div class="wrap">
+      <div class="arena-feature-card">
+        <img class="arena-feature-bg" src="/src/assets/arena/posters/featured-chess.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+        <div class="arena-feature-content">
+          <span class="arena-feature-eyebrow" data-i18n="arenaHall.featuredEyebrow">Featured · Chess</span>
+          <h1 class="arena-feature-title" data-i18n="bm.bm_chess_hero_h1">Check the king. Win the duel.</h1>
+          <p class="arena-feature-sub" data-i18n="bm.bm_chess_hero_sub">Standard chess on an 8&times;8 board &mdash; against a three-level engine, or pass &amp; play on one screen with a friend.</p>
+          <div class="arena-feature-actions">
+            <a class="arena-cta-primary" href="/games/chess/lobby/">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5l12 7.5-12 7.5z"/></svg>
+              <span data-i18n="bm.bm_chess_play">Play Chess</span>
+            </a>
+            <a class="arena-cta-ghost" href="#games" data-i18n="home_v2.cta_browse">Browse all boards</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 游戏墙：未上线的板子由 vite filter-stage 在构建期剔除 -->
+  <section class="wall arena-wall" id="games" aria-label="All boards">
+    <div class="wrap">
+      <div class="arena-sec-head"><h2 data-i18n="arenaHall.allBoards">All boards</h2></div>
       <div class="wall-grid">
         <a class="gcard" href="/games/gomoku/lobby/" data-stage="live">
-          <span class="gcard-art"><img src="/games/gomoku/cover.svg" alt="Gomoku" width="512" height="512"></span>
+          <span class="gcard-art"><img src="/src/assets/arena/posters/gomoku.webp" alt="Gomoku" width="640" height="640" decoding="async"></span>
           <span class="gcard-body"><span class="gcard-name" data-i18n="nav.gomoku">Gomoku</span><span class="gcard-tags"><i data-i18n="home_v2.tag_1v1">1v1</i><i data-i18n="home_v2.tag_ai">AI</i></span></span>
         </a>
         <a class="gcard" href="/games/tictactoe/lobby/" data-stage="live">
-          <span class="gcard-art"><img src="/games/tictactoe/cover.svg" alt="Tic-Tac-Toe" width="512" height="512"></span>
+          <span class="gcard-art"><img src="/src/assets/arena/posters/tictactoe.webp" alt="Tic-Tac-Toe" width="640" height="640" decoding="async"></span>
           <span class="gcard-body"><span class="gcard-name" data-i18n="nav.ttt">Tic-Tac-Toe</span><span class="gcard-tags"><i data-i18n="home_v2.tag_1v1">1v1</i><i data-i18n="home_v2.tag_ai">AI</i></span></span>
         </a>
         <a class="gcard" href="/games/connect4/lobby/" data-stage="live">
-          <span class="gcard-art"><img src="/games/connect4/cover.svg" alt="Connect 4" width="512" height="512"></span>
+          <span class="gcard-art"><img src="/src/assets/arena/posters/connect4.webp" alt="Connect 4" width="640" height="640" decoding="async"></span>
           <span class="gcard-body"><span class="gcard-name" data-i18n="nav.connect4">Connect 4</span><span class="gcard-tags"><i data-i18n="home_v2.tag_1v1">1v1</i><i data-i18n="home_v2.tag_ai">AI</i></span></span>
         </a>
         <a class="gcard" href="/games/reversi/lobby/" data-stage="live">
-          <span class="gcard-art"><img src="/games/reversi/cover.svg" alt="Othello" width="512" height="512"></span>
+          <span class="gcard-art"><img src="/src/assets/arena/posters/reversi.webp" alt="Othello" width="640" height="640" decoding="async"></span>
           <span class="gcard-body"><span class="gcard-name" data-i18n="nav.othello">Othello</span><span class="gcard-tags"><i data-i18n="home_v2.tag_1v1">1v1</i><i data-i18n="home_v2.tag_ai">AI</i></span></span>
         </a>
         <a class="gcard" href="/games/chess/lobby/" data-stage="live">
-          <span class="gcard-art"><img src="/games/chess/cover.svg" alt="Chess" width="512" height="512"></span>
+          <span class="gcard-art"><img src="/src/assets/arena/posters/chess.webp" alt="Chess" width="640" height="640" loading="lazy" decoding="async"></span>
           <span class="gcard-body"><span class="gcard-name" data-i18n="nav.chess">Chess</span><span class="gcard-tags"><i data-i18n="home_v2.tag_1v1">1v1</i><i data-i18n="home_v2.tag_ai">AI</i></span></span>
         </a>
         <a class="gcard" href="/games/go/lobby/" data-stage="live">
-          <span class="gcard-art"><img src="/games/go/cover.svg?v=2" alt="Go" width="512" height="512"></span>
+          <span class="gcard-art"><img src="/src/assets/arena/posters/go.webp" alt="Go" width="640" height="640" loading="lazy" decoding="async"></span>
           <span class="gcard-body"><span class="gcard-name" data-i18n="nav.go">Go</span><span class="gcard-tags"><i data-i18n="home_v2.tag_1v1">1v1</i><i data-i18n="home_v2.tag_ai">AI</i></span></span>
         </a>
         <a class="gcard" href="/games/xiangqi/lobby/" data-stage="live">
-          <span class="gcard-art"><img src="/games/xiangqi/cover.svg?v=2" alt="Xiangqi" width="512" height="512"></span>
+          <span class="gcard-art"><img src="/src/assets/arena/posters/xiangqi.webp" alt="Xiangqi" width="640" height="640" loading="lazy" decoding="async"></span>
           <span class="gcard-body"><span class="gcard-name" data-i18n="nav.xiangqi">Xiangqi</span><span class="gcard-tags"><i data-i18n="home_v2.tag_1v1">1v1</i><i data-i18n="home_v2.tag_ai">AI</i></span></span>
         </a>
         <a class="gcard" href="/games/checkers/lobby/" data-stage="live">
-          <span class="gcard-art"><img src="/games/checkers/cover.svg" alt="Checkers" width="512" height="512"></span>
+          <span class="gcard-art"><img src="/src/assets/arena/posters/checkers.webp" alt="Checkers" width="640" height="640" loading="lazy" decoding="async"></span>
           <span class="gcard-body"><span class="gcard-name" data-i18n="nav.checkers">Checkers</span><span class="gcard-tags"><i data-i18n="home_v2.tag_1v1">1v1</i><i data-i18n="home_v2.tag_ai">AI</i></span></span>
         </a>
       </div>
@@ -188,30 +210,12 @@
     </div>
   </section>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="wrap">
-      <h1 data-i18n-html="home_v2.hero_h1">Eight board games, <em>one ladder</em></h1>
-      <p class="sub" data-i18n="home_v2.hero_sub">Chess · Checkers · Go · Xiangqi · Tic-Tac-Toe · Gomoku · Connect 4 · Othello — eight classic boards,<br>no download, no login. Start or join in one tap.</p>
-      <div class="cta-row">
-        <a class="btn btn-violet" href="/games/chess/lobby/" data-i18n="home_v2.cta_primary">Play Chess now</a>
-        <a class="btn btn-ghost" href="#games" data-i18n="home_v2.cta_browse">Browse all boards</a>
-      </div>
-      <div class="chips">
-        <span class="chip"><span class="dot"></span><span data-i18n="home_v2.chip_nologin">No login</span></span>
-        <span class="chip"><span class="dot"></span><span data-i18n="home_v2.chip_free">Free &middot; no ads</span></span>
-        <span class="chip"><span class="dot"></span><span data-i18n="home_v2.chip_vs">Play vs AI or a friend</span></span>
-        <span class="chip"><span class="dot"></span><span data-i18n="home_v2.chip_ladder">Six-tier ladder</span></span>
-      </div>
-    </div>
-  </section>
-
   <!-- 今日三局 + 排行榜双面板 -->
   <section class="duo wrap" aria-label="Daily boards and leaderboard">
     <div class="panel panel-daily">
       <div class="panel-head">
-        <span class="panel-title"><span class="cal">&#9683;</span> <span data-i18n="home_v2.daily_title">Today&rsquo;s boards</span></span>
-        <span class="panel-meta"><span class="star">&#11088; <b id="dailyDone">0</b>/<span id="dailyTotal">3</span></span></span>
+        <span class="panel-title"><span class="cal"><svg class="pi-ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg></span> <span data-i18n="home_v2.daily_title">Today&rsquo;s boards</span></span>
+        <span class="panel-meta"><span class="star"><svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px;fill:none;stroke:#F59E0B;stroke-width:2" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg> <b id="dailyDone">0</b>/<span id="dailyTotal">3</span></span></span>
       </div>
       <div class="daily-tiles" id="dailyTiles">
         <a class="dtile" href="/games/chess/lobby/" data-daily="chess" data-stage="live"><img src="/games/chess/cover.svg" alt="" aria-hidden="true">Chess</a>
@@ -224,7 +228,7 @@
 
     <div class="panel">
       <div class="panel-head">
-        <span class="panel-title">&#127942; <span data-i18n="home_v2.lb_title">Leaderboard</span></span>
+        <span class="panel-title"><svg class="pi-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 5.5H5.5V7A2.5 2.5 0 0 0 8 9.5M16 5.5h2.5V7A2.5 2.5 0 0 1 16 9.5M12 13v4M8.5 17.5h7"/></svg><span data-i18n="home_v2.lb_title">Leaderboard</span></span>
         <span class="panel-meta"><a href="/rank/" style="color:var(--violet);font-weight:700" data-i18n="home_v2.lb_full">Full board &rarr;</a></span>
       </div>
       <p class="daily-msg" style="margin:-6px 0 10px"><span id="lbSub" data-i18n="home_v2.lb_loading">Loading top players&hellip;</span></p>
@@ -234,12 +238,12 @@
            匿名/接口失败降级为「登录看余额」，不写假数据。 -->
       <div class="eco-card" id="ecoCard" aria-live="polite">
         <div class="eco-row">
-          <span class="eco-balance" id="ecoBalance"><span class="eco-coin" aria-hidden="true">&#129689;</span> <span class="eco-num" id="ecoNum">&mdash;</span></span>
+          <span class="eco-balance" id="ecoBalance"><span class="eco-coin" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></svg></span> <span class="eco-num" id="ecoNum">&mdash;</span></span>
           <button class="eco-checkin" id="ecoCheckin" type="button">Sign in daily +10</button>
         </div>
         <div class="eco-sub" id="ecoSub" data-i18n="home_v2.eco_sub_earn">Earn coins every match. Sign in to see your balance.</div>
       </div>
-      <a class="btn-exchange" href="/shop/" style="display:block;text-align:center" data-i18n="home_v2.lb_spend">&#129689; Spend coins in the shop</a>
+      <a class="btn-exchange" href="/shop/" style="display:block;text-align:center" data-i18n="home_v2.lb_spend">Spend coins in the shop</a>
     </div>
   </section>
 
@@ -268,10 +272,10 @@
         no data mining. Open the page and you can play.
       </p>
       <div class="why-grid">
-        <div><b data-i18n="home_v2.why_privacy_t">🔒 Privacy-first</b><span data-i18n="home_v2.why_privacy_d">Anonymous UUID stored only in your browser. Clear cookies to reset.</span></div>
-        <div><b data-i18n="home_v2.why_engines_t">♟ Real engines</b><span data-i18n="home_v2.why_engines_d">Pattern matching and alpha-beta search run locally — no server round-trips.</span></div>
-        <div><b data-i18n="home_v2.why_friend_t">🤝 Play a friend</b><span data-i18n="home_v2.why_friend_d">Pass-and-play on one screen, or share an invite link for two-device duels.</span></div>
-        <div><b data-i18n="home_v2.why_free_t">⚡ Free forever</b><span data-i18n="home_v2.why_free_d">Static pages on Cloudflare, ~0 cost per visitor. No paywall, ever.</span></div>
+        <div><span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span><b data-i18n="home_v2.why_privacy_t">Privacy-first</b><span data-i18n="home_v2.why_privacy_d">Anonymous UUID stored only in your browser. Clear cookies to reset.</span></div>
+        <div><span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/></svg></span><b data-i18n="home_v2.why_engines_t">Real engines</b><span data-i18n="home_v2.why_engines_d">Pattern matching and alpha-beta search run locally — no server round-trips.</span></div>
+        <div><span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><path d="M3.5 19.5a5 5 0 0 1 10 0"/><path d="M16 8h5M18.5 5.5v5"/></svg></span><b data-i18n="home_v2.why_friend_t">Play a friend</b><span data-i18n="home_v2.why_friend_d">Pass-and-play on one screen, or share an invite link for two-device duels.</span></div>
+        <div><span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3L5.5 13H12l-1 8 7.5-10H12z"/></svg></span><b data-i18n="home_v2.why_free_t">Free forever</b><span data-i18n="home_v2.why_free_d">Static pages on Cloudflare, ~0 cost per visitor. No paywall, ever.</span></div>
       </div>
     </div>
   </section>
