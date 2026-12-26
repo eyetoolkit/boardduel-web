@@ -1,3 +1,4 @@
+import { decideEscapeAction, runEscapeLeave } from '../../shared/esc-leave';
 /**
  * BoardDuel · Checkers (English Draughts, 8×8) · arena 范式
  * ------------------------------------------------------------
@@ -879,7 +880,19 @@ refreshSoundBtn();
 wireLobbyChrome();
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && state.screen === 'match') exitMatchToLobby();
+  if (e.key === 'Escape' && state.screen === 'match') {
+    const handled = runEscapeLeave(
+      decideEscapeAction({
+        screen: state.screen,
+        over: state.over,
+        inReplay: false,
+        leaveCardOpen: !leaveCard.hidden,
+        otherModalOpen: !levelCard.hidden,
+      }),
+      { leaveCard, leaveStay: leaveStay, closeOtherModal: () => { levelCard.hidden = true; } },
+    );
+    if (handled) e.preventDefault();
+  }
 });
 
 /* 2026-10-06 补齐：?c=/?room=/?code= 进好友房；?mode=friend 建房；否则 ai/pass 起局
