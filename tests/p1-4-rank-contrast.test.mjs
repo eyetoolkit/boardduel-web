@@ -89,3 +89,17 @@ test('P1-4 Board /rank/: dark .btn-login white text uses dark indigo surface (no
   assert.ok(contrast('#FFFFFF', btnBg) >= 4.5, `btn-login dark white on ${btnBg}`);
   assert.ok(contrast('#FFFFFF', hoverBg) >= 4.5, `btn-login dark hover white on ${hoverBg}`);
 });
+
+test('Shop /shop/: item price .cost passes WCAG AA on light card and dark card backgrounds', () => {
+  const css = read('src/styles/page-paper.css');
+  const lightCost = extractColor(css, 'body.home-v2 .pp-item .cost');
+  assert.ok(contrast(lightCost, '#FFFFFF') >= 4.5, `cost light ${lightCost} on #FFFFFF = ${contrast(lightCost, '#FFFFFF').toFixed(2)}`);
+  const darkCostRule = css.match(/html\[data-theme="dark"\]\s+body\.home-v2\s+\.pp-item\s+\.cost\s*\{([^}]+)\}/)?.[1] || '';
+  const darkCostVar = darkCostRule.match(/var\(--ember\)/);
+  const darkCostHex = darkCostRule.match(/#[0-9A-Fa-f]{6}/);
+  const darkColor = darkCostHex ? darkCostHex[0] : (darkCostVar ? '#F59E0B' : null);
+  assert.ok(darkColor, 'dark .cost explicit rule exists');
+  for (const bg of ['#1A1B2E', '#222336']) {
+    assert.ok(contrast(darkColor, bg) >= 4.5, `cost dark ${darkColor} on ${bg} = ${contrast(darkColor, bg).toFixed(2)}`);
+  }
+});
