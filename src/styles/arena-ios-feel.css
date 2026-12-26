@@ -1,0 +1,46 @@
+/* ============================================================
+ * BoardDuel · Arena iOS 触感细节（非锁文件）
+ * 仅作用 [data-arena] 内部，绝不禁全局缩放或全局 user-select。
+ * ============================================================ */
+[data-arena] button,
+[data-arena] a,
+[data-arena] [role="button"],
+.arena-btn,
+.arena-icon-btn {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.arena-hud,
+.arena-dock,
+.arena-btn,
+.arena-icon-btn,
+.arena-pill,
+.arena-sheet-head,
+.arena-sheet-grabber {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 输入框、房码、邀请码与明确标注可选中文本保持可复制 */
+[data-arena] input,
+[data-arena] textarea,
+[data-arena] [contenteditable="true"],
+.arena-sheet input,
+.arena-sheet textarea,
+.arena-allow-select,
+.go-invite-code,
+.invite-code,
+.room-code {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+[data-arena] .go-board,
+[data-arena] .ch-board {
+  touch-action: manipulation;
+}
+.arena-drag-surface {
+  touch-action: none;
+}

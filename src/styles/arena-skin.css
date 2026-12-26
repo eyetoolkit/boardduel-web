@@ -1,0 +1,293 @@
+/* ============================================================
+ * BoardDuel · Arena 沉浸舞台皮肤（非锁文件 · 未分层）
+ * 所有舞台级覆盖挂在 [data-arena="match"] / [data-arena="lobby"] 下；
+ * 组件类统一 .arena-* 前缀，不进入 N 几何探针的 .card/.op-btn/.pk 扫描。
+ * ============================================================ */
+
+/* 环境光斑：挂在 isolation:isolate 的舞台内，负 z-index 被限制在局部层叠上下文 */
+[data-arena] {
+  --arena-stage-surface: var(--arena-scrim-dark);
+}
+.arena-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  background:
+    radial-gradient(46vmax 46vmax at 18% 18%, var(--ambient-1), transparent 70%),
+    radial-gradient(52vmax 52vmax at 86% 78%, var(--ambient-2), transparent 72%),
+    radial-gradient(36vmax 36vmax at 70% 16%, var(--ambient-3), transparent 70%),
+    var(--arena-bg);
+}
+.arena-ambient-blob {
+  position: absolute;
+  width: 42vmax;
+  height: 42vmax;
+  border-radius: 50%;
+  filter: blur(48px);
+  opacity: .5;
+  pointer-events: none;
+}
+.arena-ambient-blob.is-a { left: -10vmax; top: -8vmax; background: var(--ambient-1); animation: arena-drift-a 18s ease-in-out infinite alternate; }
+.arena-ambient-blob.is-b { right: -12vmax; bottom: -10vmax; background: var(--ambient-2); animation: arena-drift-b 22s ease-in-out infinite alternate; }
+
+@keyframes arena-drift-a {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(4vmax, 3vmax, 0); }
+}
+@keyframes arena-drift-b {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-4vmax, -3vmax, 0); }
+}
+
+/* 对局态舞台骨架：侧栏/抽屉/顶栏隐藏（不删 DOM），主容器居中并留安全边距 */
+html[data-arena="match"] {
+  background-color: var(--arena-bg);
+  color: var(--arena-text);
+  color-scheme: dark;
+  overscroll-behavior: none;
+}
+html[data-arena="match"] body.home-v2,
+[data-arena="match"] .arena-stage-root {
+  background: transparent !important;
+  color: var(--arena-text);
+}
+[data-arena="match"] .sidebar,
+[data-arena="match"] .pg-sidebar,
+[data-arena="match"] .overlay {
+  display: none !important;
+}
+[data-arena="match"] .topbar {
+  display: none !important;
+}
+html[data-arena="match"] body.home-v2 .bd-main,
+html[data-arena="match"] body.home-v2.rail .bd-main,
+[data-arena="match"] .bd-main {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 1040px !important;
+  padding-left: max(16px, var(--arena-safe-left)) !important;
+  padding-right: max(16px, var(--arena-safe-right)) !important;
+}
+html[data-arena="match"] body.home-v2 .bd-hero {
+  display: none !important;
+}
+html[data-arena="match"] body.home-v2 .go-levelcard {
+  z-index: var(--arena-z-modal) !important;
+}
+
+/* 顶胶囊 HUD（z-index 1120） */
+.arena-hud {
+  position: fixed;
+  top: calc(10px + var(--arena-safe-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--arena-z-hud);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 32px - var(--arena-safe-left) - var(--arena-safe-right));
+  min-height: 52px;
+  padding: 4px 8px;
+  border-radius: var(--arena-radius-hud);
+  background: var(--arena-glass);
+  -webkit-backdrop-filter: blur(var(--arena-blur-hud));
+  backdrop-filter: blur(var(--arena-blur-hud));
+  border: 1px solid var(--arena-glass-border);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, .32);
+  color: var(--arena-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 底部悬浮胶囊 Dock（z-index 1100） */
+.arena-dock {
+  position: fixed;
+  bottom: calc(12px + var(--arena-safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--arena-z-dock);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 32px - var(--arena-safe-left) - var(--arena-safe-right));
+  min-height: 60px;
+  padding: 8px;
+  border-radius: var(--arena-radius-hud);
+  background: var(--arena-glass);
+  -webkit-backdrop-filter: blur(var(--arena-blur-glass));
+  backdrop-filter: blur(var(--arena-blur-glass));
+  border: 1px solid var(--arena-glass-border);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .36);
+  color: var(--arena-text);
+}
+
+/* 承字信息胶囊（非毛玻璃，直接高不透明 scrim 承字） */
+.arena-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--arena-radius-hud);
+  background: var(--arena-scrim-dark);
+  color: var(--arena-text);
+  font-size: .9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.arena-pill.is-muted { color: var(--arena-text-muted); }
+.arena-pill.is-accent { color: var(--arena-accent); }
+.arena-pill.is-amber { color: var(--arena-amber); }
+
+/* Arena 按钮：热区 ≥44px、focus-visible 可见环、按压 scale(.95) */
+.arena-btn,
+.arena-icon-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--arena-radius-hud);
+  background: rgba(255, 255, 255, .07);
+  color: var(--arena-text);
+  font-family: inherit;
+  font-size: .92rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--arena-dur-press) var(--arena-ease-press), background-color var(--arena-dur-fade) ease, opacity var(--arena-dur-fade) ease;
+}
+.arena-icon-btn { width: 44px; padding: 0; }
+.arena-btn:hover,
+.arena-icon-btn:hover { background: rgba(255, 255, 255, .12); }
+.arena-btn:active,
+.arena-icon-btn:active,
+.arena-btn.is-pressing,
+.arena-icon-btn.is-pressing { transform: scale(.95); }
+.arena-btn:focus-visible,
+.arena-icon-btn:focus-visible,
+.arena-sheet :focus-visible {
+  outline: 2px solid var(--arena-accent);
+  outline-offset: 2px;
+}
+.arena-btn.is-primary { background: var(--arena-cta-bg); color: var(--arena-cta-text); }
+.arena-btn.is-primary:hover { background: var(--arena-cta-bg-hover); }
+.arena-btn.is-accent { background: var(--arena-accent); color: var(--arena-accent-ink); }
+.arena-btn.is-danger { background: var(--arena-danger-bg); color: var(--arena-danger); }
+.arena-btn[disabled],
+.arena-icon-btn[disabled],
+.arena-btn[aria-disabled="true"] { opacity: .45; cursor: default; transform: none; }
+
+/* Bottom Sheet（遮罩 1200 / 面板 1210） */
+.arena-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--arena-z-sheet-backdrop);
+  background: rgba(4, 6, 14, .6);
+  opacity: 0;
+  transition: opacity var(--arena-dur-fade) ease;
+}
+.arena-sheet-backdrop.is-open { opacity: 1; }
+.arena-sheet {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  z-index: var(--arena-z-sheet);
+  width: min(calc(100% - 24px), 560px);
+  max-height: 92dvh;
+  overflow-y: auto;
+  touch-action: pan-y;
+  padding: 8px 20px calc(20px + var(--arena-safe-bottom));
+  border-radius: var(--arena-radius-sheet) var(--arena-radius-sheet) 0 0;
+  background: var(--arena-scrim-dark);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--arena-glass-border);
+  border-bottom: 0;
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, .45);
+  color: var(--arena-text);
+}
+.arena-sheet-grabber {
+  width: 36px;
+  height: 5px;
+  border-radius: 99px;
+  margin: 0 auto 6px;
+  background: rgba(255, 255, 255, .28);
+}
+.arena-sheet-head {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  touch-action: none;
+}
+.arena-sheet-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--arena-text);
+}
+.arena-sheet-body { color: var(--arena-text-muted); font-size: .94rem; line-height: 1.6; }
+.arena-sheet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  color: var(--arena-text);
+}
+
+/* 低动效双保险：系统 prefers-reduced-motion 或站内 html[data-motion="reduced"] */
+@media (prefers-reduced-motion: reduce) {
+  .arena-ambient-blob { animation: none !important; transform: none !important; }
+  [data-arena] .arena-btn,
+  [data-arena] .arena-icon-btn,
+  [data-arena] .arena-hud,
+  [data-arena] .arena-dock,
+  [data-arena] .arena-sheet,
+  [data-arena] .arena-sheet-backdrop {
+    transition-property: opacity !important;
+    transition-duration: 120ms !important;
+  }
+}
+html[data-motion="reduced"] .arena-ambient-blob { animation: none !important; transform: none !important; }
+html[data-motion="reduced"] [data-arena] .arena-btn,
+html[data-motion="reduced"] [data-arena] .arena-icon-btn,
+html[data-motion="reduced"] [data-arena] .arena-hud,
+html[data-motion="reduced"] [data-arena] .arena-dock,
+html[data-motion="reduced"] [data-arena] .arena-sheet,
+html[data-motion="reduced"] [data-arena] .arena-sheet-backdrop {
+  transition-property: opacity !important;
+  transition-duration: 120ms !important;
+}
+
+/* 性能降级：4x CPU 降速或低端机掉帧时关闭毛玻璃但保留高不透明承字 */
+html.perf-lite .arena-hud,
+html.perf-lite .arena-dock,
+html.perf-lite .arena-sheet {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--arena-bg-elev);
+}
+html.perf-lite .arena-ambient-blob { animation: none !important; display: none; }
+
+@media (max-width: 640px) {
+  .arena-dock { width: calc(100% - 32px - var(--arena-safe-left) - var(--arena-safe-right)); gap: 8px; justify-content: space-around; }
+  .arena-btn { padding: 0 12px; }
+}

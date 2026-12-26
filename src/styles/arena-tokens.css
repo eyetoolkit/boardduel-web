@@ -1,0 +1,56 @@
+/* ============================================================
+ * BoardDuel · Arena 沉浸层令牌（非锁文件 · P0 基础层）
+ * 约束：
+ *   - 只声明 --ambient-* / --arena-* 命名空间，绝不声明 --brand-*
+ *   - 不使用 @layer（存量样式未分层，未分层优先级最高）
+ *   - 承字玻璃 / scrim 不透明度 ≥ .85，保证暗场上文字 AA 对比度
+ *   - z-index 标尺：Dock 1100 / HUD 1120 / Sheet 1200,1210（旧确认卡/toast 更高）
+ * ============================================================ */
+:root {
+  --arena-bg: #0B0D1A;
+  --arena-bg-elev: #12131F;
+  --ambient-1: rgba(56, 189, 248, .22);
+  --ambient-2: rgba(99, 102, 241, .20);
+  --ambient-3: rgba(20, 184, 166, .14);
+
+  --arena-glass: rgba(20, 22, 38, .88);
+  --arena-scrim-dark: rgba(18, 19, 31, .88);
+  --arena-glass-border: rgba(255, 255, 255, .12);
+
+  --arena-text: #F4F6FF;
+  --arena-text-muted: #C7CBE0;
+  --arena-accent: #38BDF8;
+  --arena-accent-ink: #0B0D1A;
+  --arena-amber: #FBBF24;
+  --arena-danger: #FCA5A5;
+  --arena-danger-bg: rgba(248, 113, 113, .16);
+  --arena-ok: #34D399;
+  --arena-cta-bg: #4F46E5;
+  --arena-cta-bg-hover: #4338CA;
+  --arena-cta-text: #FFFFFF;
+
+  --arena-radius-hud: 999px;
+  --arena-radius-card: 24px;
+  --arena-radius-sheet: 28px;
+  --arena-radius-btn: 16px;
+
+  --arena-ease-spring: cubic-bezier(.22, 1, .36, 1);
+  --arena-ease-press: cubic-bezier(.2, 0, 0, 1);
+  --arena-dur-press: 140ms;
+  --arena-dur-fade: 150ms;
+  --arena-dur-sheet: 320ms;
+
+  --arena-blur-glass: 18px;
+  --arena-blur-hud: 20px;
+
+  --arena-z-dock: 1100;
+  --arena-z-hud: 1120;
+  --arena-z-sheet-backdrop: 1200;
+  --arena-z-sheet: 1210;
+  --arena-z-modal: 1220;
+
+  --arena-safe-top: env(safe-area-inset-top, 0px);
+  --arena-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --arena-safe-left: env(safe-area-inset-left, 0px);
+  --arena-safe-right: env(safe-area-inset-right, 0px);
+}
