@@ -23,6 +23,7 @@ const BLOCKED_PARAMS = ['mode', 'room', 'join'];
 
 interface VTEventLike {
   viewTransition?: {
+    ready?: Promise<unknown>;
     finished?: Promise<unknown>;
     skipTransition?: () => void;
   } | null;
@@ -141,7 +142,11 @@ function safeSkip(vt: NonNullable<VTEventLike['viewTransition']>): void {
 
 function settleCleanup(vt: NonNullable<VTEventLike['viewTransition']>, doc: Document): void {
   const done = (): void => clearViewTransitionNames(doc);
+  const noop = (): void => {};
+  // ready / finished 拒绝兜底必须在所有分支（含 skipTransition / 提前 return）之前挂上，
+  // 防止跨页中止或主动跳过时产生未处理的 Promise rejection。
   try {
+    if (vt.ready && typeof vt.ready.then === 'function') vt.ready.then(noop, noop);
     if (vt.finished && typeof vt.finished.then === 'function') vt.finished.then(done, done);
   } catch { /* 忽略 */ }
 }
@@ -158,6 +163,7 @@ export function handlePageSwap(ev: VTEventLike, win: Window, doc: Document): voi
     clearViewTransitionNames(doc);
     return;
   }
+  settleCleanup(vt, doc);
   if (!isViewTransitionPath(win.location.pathname, win.location.search)) {
     clearViewTransitionNames(doc);
     return;
@@ -178,7 +184,6 @@ export function handlePageSwap(ev: VTEventLike, win: Window, doc: Document): voi
     return;
   }
   assignViewTransitionNames(doc, win);
-  settleCleanup(vt, doc);
 }
 
 export function handlePageReveal(ev: VTEventLike, win: Window, doc: Document): void {
@@ -186,13 +191,13 @@ export function handlePageReveal(ev: VTEventLike, win: Window, doc: Document): v
   clearViewTransitionNames(doc);
   const vt = ev ? ev.viewTransition : null;
   if (!vt) return;
+  settleCleanup(vt, doc);
   if (!isViewTransitionPath(win.location.pathname, win.location.search)) return;
   if (isReducedMotion(doc, win)) {
     safeSkip(vt);
     return;
   }
   assignViewTransitionNames(doc, win);
-  settleCleanup(vt, doc);
 }
 
 /** pagehide 统一清理（bfcache persisted=true 与正常卸载均调用；persisted 语义由调用方事件承载） */

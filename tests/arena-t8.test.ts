@@ -119,7 +119,7 @@ test('T8 VT 命名唯一性：隐藏侧栏 logo 不命名、桌面选侧栏 logo
   assert.equal(deskDoc._els.main.hasAttribute('data-vt-name'), false);
 });
 
-test('T8 pageswap/pagereveal/bfcache persisted 清理与低动效 skipTransition', () => {
+test('T8 pageswap/pagereveal/bfcache persisted 清理与低动效 skipTransition', async () => {
   let skipped = 0;
   const doc = fakeDoc();
   const win = fakeWin('/games/chess/lobby/');
@@ -141,9 +141,10 @@ test('T8 pageswap/pagereveal/bfcache persisted 清理与低动效 skipTransition
   // 低动效：主动 skipTransition 且不留 name
   (win as any).matchMedia = (q: string) => ({ matches: q.includes('prefers-reduced-motion'), media: q });
   assert.equal(isReducedMotion(doc, win), true);
-  handlePageSwap({ viewTransition: { finished: Promise.resolve(), skipTransition() { skipped++; } } } as any, win, doc);
+  handlePageSwap({ viewTransition: { ready: Promise.reject(new Error('aborted')), finished: Promise.reject(new Error('aborted')), skipTransition() { skipped++; } } } as any, win, doc);
   assert.equal(skipped, 1);
   assert.equal(doc._els.main._props['view-transition-name'] || '', '');
+  await new Promise((r) => setTimeout(r, 20)); // 若 ready/finished 未挂拒绝兜底，此处触发 unhandledRejection 使测试失败
 
   // 非白名单页 init 不挂监听；白名单页幂等挂监听且无点击拦截器
   const nonWl = fakeWin('/games/chess/', '?mode=ai');
@@ -159,20 +160,24 @@ test('T8 pageswap/pagereveal/bfcache persisted 清理与低动效 skipTransition
   assert.ok(!/\.pushState\s*\(/.test(src), 'VT 模块不做 pushState 伪路由');
 });
 
-test('T8 VT CSS 与 HTML 白名单挂载契约：@view-transition 仅在白名单 HTML', () => {
-  const css = read('public/css/view-transition.css');
-  assert.ok(css.includes('@view-transition') && css.includes('navigation: auto'));
-  assert.ok(css.includes('@media (prefers-reduced-motion: reduce)'));
-  assert.ok(!css.includes('@layer'));
+test('T8 VT CSS 与 HTML 白名单挂载契约：内联 @view-transition 仅在白名单 HTML', () => {
+  assert.ok(!fs.existsSync(path.join(ROOT, 'public/css/view-transition.css')), '不再依赖外链 VT CSS');
 
   const whitelist = ['index.html', ...['chess', 'gomoku', 'tictactoe', 'connect4', 'reversi', 'go', 'xiangqi', 'checkers'].map((g) => `games/${g}/lobby/index.html`)];
   for (const rel of whitelist) {
     const html = read(rel);
-    assert.ok(html.includes('/css/view-transition.css'), `${rel} 漏挂 view-transition.css`);
+    assert.ok(!html.includes('/css/view-transition.css'), `${rel} 不得再挂外链 view-transition.css`);
+    const m = html.match(/<style data-vt-opt-in>([\s\S]*?)<\/style>/);
+    assert.ok(m, `${rel} 缺内联 data-vt-opt-in 样式`);
+    assert.ok(m[1].includes('@view-transition') && m[1].includes('navigation: auto'), `${rel} 内联样式缺 opt-in`);
+    assert.ok(m[1].includes('@media (prefers-reduced-motion: reduce)'), `${rel} 内联样式缺低动效规则`);
+    assert.ok(!m[1].includes('@layer'), `${rel} 内联样式不应使用 @layer`);
     assert.ok(html.includes('dictVersion:91'), `${rel} dictVersion 未同步 91`);
   }
   for (const non of ['games/chess/index.html', 'games/sudoku/index.html', 'public/train.html']) {
-    if (fs.existsSync(path.join(ROOT, non))) assert.ok(!read(non).includes('/css/view-transition.css'), `${non} 非白名单不得挂 VT CSS`);
+    if (fs.existsSync(path.join(ROOT, non))) {
+      assert.ok(!read(non).includes('data-vt-opt-in') && !read(non).includes('/css/view-transition.css'), `${non} 非白名单不得挂 VT opt-in`);
+    }
   }
 });
 
