@@ -258,8 +258,9 @@ function render(): void {
   };
   diag(0, 2); diag(7, 9);
   // 河界文字
-  grid += `<text x="${PAD + 1.5 * CELL}" y="${PAD + 4.5 * CELL}" fill="${line}" font-size="20" font-family="serif" opacity=".6">楚 河</text>`;
-  grid += `<text x="${PAD + 5.5 * CELL}" y="${PAD + 4.5 * CELL}" fill="${line}" font-size="20" font-family="serif" opacity=".6">漢 界</text>`;
+  // 河界文字不加 opacity 衰减：亮色 #6B4F2A 在 #EFD9A8 上 5.46:1、暗色 #A8AEC9 在 #262A3E 上 6.45:1（.6 时仅 2.50 / 3.29）
+  grid += `<text x="${PAD + 1.5 * CELL}" y="${PAD + 4.5 * CELL}" fill="${line}" font-size="20" font-family="serif">楚 河</text>`;
+  grid += `<text x="${PAD + 5.5 * CELL}" y="${PAD + 4.5 * CELL}" fill="${line}" font-size="20" font-family="serif">漢 界</text>`;
 
   // 上一步标记
   let lastMark = '';

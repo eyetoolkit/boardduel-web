@@ -96,7 +96,7 @@ body.bd-invite-open { overflow: hidden; }
   font-family: var(--disp, system-ui), ui-monospace, monospace;
   font-weight: 700; font-size: 1.2rem; letter-spacing: .2em;
   padding: 9px 4px; border-radius: 10px;
-  background: #FEF6E7; color: #B45309;
+  background: #FEF6E7; color: #92400E;
   border: 1px dashed rgba(245, 158, 11, .6);
 }
 

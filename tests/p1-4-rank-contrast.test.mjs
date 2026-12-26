@@ -185,3 +185,49 @@ test('P1-4 Board other 5 game pages (via 4 paper skins): danger/confirm buttons 
   const pulse = gm.match(/@keyframes go-confirm-pulse\s*\{([^]*?)\n\}/)?.[1] || '';
   assert.ok(pulse && !pulse.includes('opacity'), 'go-confirm-pulse must not dim text via opacity');
 });
+
+test('P1-4 Board river labels and invite room code use opaque AA colors without dimming opacity', () => {
+  // 1) Xiangqi river labels: no opacity=".6" dimming; line var passes on board bg in both themes
+  const xqSrc = read('src/games/xiangqi/index.ts');
+  for (const label of ['楚 河', '漢 界']) {
+    const tag = xqSrc.split('\n').find((l) => l.includes('>' + label + '</text>')) || '';
+    assert.ok(tag, 'river label svg text found: ' + label);
+    assert.ok(!tag.includes('opacity='), 'river label must not carry svg opacity attribute: ' + label);
+  }
+  const chCss = read('src/styles/chess-paper.css');
+  const xqLineL = chCss.match(/--xq-line:\s*(#[0-9A-Fa-f]{6})/)?.[1];
+  const xqBoardL = chCss.match(/--xq-board-bg:\s*(#[0-9A-Fa-f]{6})/)?.[1];
+  const xqDarkBlock = chCss.match(/html\[data-theme="dark"\]\s*body\.home-v2\s*\{([^}]+)\}/)?.[1] || '';
+  const xqLineD = xqDarkBlock.match(/--xq-line:\s*(#[0-9A-Fa-f]{6})/)?.[1];
+  const xqBoardD = xqDarkBlock.match(/--xq-board-bg:\s*(#[0-9A-Fa-f]{6})/)?.[1];
+  assert.ok(xqLineL && xqBoardL && xqLineD && xqBoardD, 'xiangqi board/line vars exist');
+  assert.ok(contrast(xqLineL, xqBoardL) >= 4.5, `river light ${xqLineL} on ${xqBoardL}`);
+  assert.ok(contrast(xqLineD, xqBoardD) >= 4.5, `river dark ${xqLineD} on ${xqBoardD}`);
+
+  // 2) Invite code: skin body.home-v2 rules must be opaque hex (not --ember-soft rgba) and AA in light/dark
+  const skins = [
+    ['chess/xiangqi', 'src/styles/chess-paper.css'],
+    ['go', 'src/styles/go-paper.css'],
+    ['tictactoe', 'src/styles/tictactoe-paper.css'],
+    ['connect4', 'src/styles/connect4-paper.css'],
+    ['reversi/checkers', 'src/styles/reversi-paper.css'],
+    ['gomoku', 'src/styles/gomoku-paper.css'],
+  ];
+  for (const [name, rel] of skins) {
+    const css = read(rel);
+    const lFg = extractColor(css, 'body.home-v2 .go-invite-code');
+    const lBg = extractBg(css, 'body.home-v2 .go-invite-code');
+    const dFg = extractColor(css, 'html[data-theme="dark"] body.home-v2 .go-invite-code');
+    const dBg = extractBg(css, 'html[data-theme="dark"] body.home-v2 .go-invite-code');
+    assert.ok(contrast(lFg, lBg) >= 4.5, `${name} invite code light ${lFg} on ${lBg} = ${contrast(lFg, lBg).toFixed(2)}`);
+    assert.ok(contrast(dFg, dBg) >= 4.5, `${name} invite code dark ${dFg} on ${dBg} = ${contrast(dFg, dBg).toFixed(2)}`);
+  }
+
+  const ic = read('src/styles/invite-card.css');
+  const icLFg = extractColor(ic, '.go-invite-code');
+  const icLBg = extractBg(ic, '.go-invite-code');
+  const icDFg = extractColor(ic, 'html[data-theme="dark"] .go-invite-code');
+  const icDBg = extractBg(ic, 'html[data-theme="dark"] .go-invite-code');
+  assert.ok(contrast(icLFg, icLBg) >= 4.5, `invite-card base light ${icLFg} on ${icLBg}`);
+  assert.ok(contrast(icDFg, icDBg) >= 4.5, `invite-card base dark ${icDFg} on ${icDBg}`);
+});

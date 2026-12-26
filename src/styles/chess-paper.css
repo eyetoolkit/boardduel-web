@@ -155,8 +155,12 @@ body.home-v2 .go-invite-code {
   flex: 1; min-width: 0; text-align: center;
   font-family: var(--disp); font-weight: 700; font-size: 1.12rem;
   letter-spacing: .22em; padding: 8px 4px; border-radius: 10px;
-  background: var(--ember-soft); color: var(--ember-dim);
+  /* 不透明实色底：--ember-soft 半透明叠色实算仅 2.81:1，且会压过 invite-card.css */
+  background: #FEF6E7; color: #92400E;
   border: 1px dashed rgba(245, 158, 11, .55);
+}
+html[data-theme="dark"] body.home-v2 .go-invite-code {
+  background: #33260E; color: #FBBF24;
 }
 body.home-v2 .go-invite-note {
   font-size: .74rem; color: var(--mute); margin-top: 8px; line-height: 1.45;
