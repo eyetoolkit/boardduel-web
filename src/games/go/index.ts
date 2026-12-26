@@ -1,3 +1,16 @@
+import '../../styles/arena-tokens.css';
+import '../../styles/arena-skin.css';
+import '../../styles/arena-ios-feel.css';
+import { applyMotionPref } from '../../shared/motion-pref';
+import { setArenaMode } from '../../shared/arena-mode';
+import { mountBoardArenaShell } from '../../shared/arena-board-shell';
+import type { ArenaSheetItem } from '../../shared/arena-match';
+import '../../styles/arena-shell.css';
+import '../../styles/arena-board-stage.css';
+import {
+  resolveGoTarget, clientToGoView, goIntersectionViewXY, nudgeGoTarget,
+  computeLoupePlacement, GO_VIEW_SIZE, type NudgeDir,
+} from './precision-assist';
 /**
  * BoardDuel · Go（围棋）对局页（W3 · arena 范式三屏 + 中日棋钟 + 6 语言 i18n）
  *
@@ -27,6 +40,9 @@ import {
 } from './engine';
 import { buildSgf } from '../../shared/export-record';
 import { mountExportButton } from '../../shared/export-ui';
+
+applyMotionPref();
+document.body.classList.add('bd-arena-go');
 import { renderGoBoardSVG, diffCaptures } from './render';
 import { bestMoveAny, isNeural, type Difficulty } from './ai';
 import { bestMoveKatago, warmupKatago, katagoStatus, katagoEval, TEMP_BY_DIFFICULTY } from './katago';
@@ -218,6 +234,12 @@ function clearInviteParam(): void {
 }
 
 let ghost = -1;
+let arenaShell: ReturnType<typeof mountBoardArenaShell> | null = null;
+let arenaExiting = false;
+let precisionOn = new URLSearchParams(location.search).get('precision') !== '0';
+let pendingPlace = -1;
+let loupeEl: HTMLElement | null = null;
+let precisionBarEl: HTMLElement | null = null;
 let moveToken = 0;
 let aiTimer: number | null = null;
 /** KataGo 下载进度轮询（200ms），见 startKatagoWarmup */
@@ -308,6 +330,7 @@ function renderBoard(opts?: { placed?: number; captured?: number[]; capturedColo
       size: state.size, board: s.board, lastMove: s.lastMove, placed: -1, interactive: false,
       situation: reviewSit,
     });
+    syncPrecisionUi();
     return;
   }
   boardEl.innerHTML = renderGoBoardSVG({
@@ -563,6 +586,7 @@ function updateInfo(): void {
   renderClocks();
   // 点目面板开着就跟着刷新（每手棋后数值变）
   if (state.showScorePanel) renderScorePanel();
+  syncPrecisionUi();
 }
 
 function renderClocks(): void {
@@ -925,12 +949,16 @@ function showScreen(s: Screen): void {
   endEl.hidden = s !== 'end';
   document.body.classList.toggle('bd-in-match', s === 'match' && !state.over);
   if (s === 'end') stopClockLoop();
+  if (s !== 'match') resetPrecisionTarget();
+  arenaShell?.sync();
 }
 
 /* ══════════════════════════════════════════════════════════════
    新局 / 悔棋 / 认输
    ══════════════════════════════════════════════════════════════ */
 function newGame(): void {
+  arenaExiting = false;
+  resetPrecisionTarget();
   cancelAiMove();
   stopClockLoop();
   resetReplayUI();
@@ -1590,6 +1618,10 @@ window.addEventListener('popstate', () => {
 function stayInGame(): void { leaveCard.hidden = true; }
 function exitMatchToLobby(): void {
   leaveCard.hidden = true;
+  arenaExiting = true;
+  arenaShell?.closeSheet({ restoreFocus: false });
+  setArenaMode(null, document, window);
+  resetPrecisionTarget();
   leaveRoom();                    // 关 WS，避免离开后服务端还以为在线
   cancelAiMove();
   stopClockLoop();
@@ -1617,6 +1649,8 @@ boardEl.addEventListener('click', (ev) => {
   if (state.counting) { onCountCell(i); return; }
   placeLocal(i);
 });
+// Arena 精准落子捕获层：在原生 .go-cell click 前拦截（不改动原监听器与数子 onCountCell 契约）
+boardEl.addEventListener('click', onArenaBoardCapture, true);
 if (!isTouch) {
   boardEl.addEventListener('mousemove', (ev) => {
     const g = (ev.target as Element).closest?.('.go-cell') as HTMLElement | null;
@@ -1804,6 +1838,268 @@ else boot();
  * 棋谱导出（2026-10-24 第四批）
  * 围棋 SGF：19 路 + 7.5 贴目；pass 在 FF[4] 里记作 tt。
  * ====================== */
+/* ======================
+ * T5-B3 Arena 沉浸外壳与 19 路精准落子辅助（放大镜 Loupe + 四向微调 + 确认落子）
+ * ====================== */
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function precisionActiveContext(): boolean {
+  return precisionOn && !state.counting && state.reviewAt === null
+    && state.screen === 'match' && !matchEl.hidden && endEl.hidden && !arenaExiting;
+}
+
+function resetPrecisionTarget(): void {
+  pendingPlace = -1;
+  syncPrecisionUi();
+}
+
+function onArenaBoardCapture(ev: MouseEvent): void {
+  // 数子标死子、回放或已结束一律交还原生处理器
+  if (state.counting || state.reviewAt !== null || state.over || state.screen !== 'match' || matchEl.hidden) return;
+  const svg = boardEl.querySelector('svg');
+  if (!svg) return;
+  const rect = svg.getBoundingClientRect();
+  const { vx, vy } = clientToGoView(ev.clientX, ev.clientY, rect);
+  const target = resolveGoTarget(vx, vy, state.size);
+  // 边缘禁热区（木框/坐标带/跨格狭缝）：即使一键模式也拒绝落子
+  if (target < 0) {
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    return;
+  }
+  if (!precisionOn) return; // 一键落子模式：交还原生 click（含键盘可访问点击 detail=0）
+  ev.preventDefault();
+  ev.stopImmediatePropagation();
+  if (!canHumanMove()) return;
+  if (state.go.board[target] !== 0) { resetPrecisionTarget(); return; }
+  if (ev.detail !== 0 && pendingPlace === target) { confirmPendingPlace(); return; }
+  pendingPlace = target;
+  syncPrecisionUi();
+}
+
+function ensurePrecisionUi(): { bar: HTMLElement; loupe: HTMLElement } {
+  if (precisionBarEl && loupeEl) return { bar: precisionBarEl, loupe: loupeEl };
+  const bar = document.createElement('div');
+  bar.className = 'go-precision-bar';
+  bar.id = 'go-precision-bar';
+  bar.hidden = true;
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', t('bg.bg_go_step1_t', 'Place a stone'));
+  bar.innerHTML =
+    '<div class="go-prec-head"><span class="go-prec-label"></span><b class="go-prec-coord"></b></div>'
+    + '<div class="go-prec-controls">'
+    + '<button type="button" class="go-prec-nudge" data-dir="left" aria-label="Move left"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>'
+    + '<button type="button" class="go-prec-nudge" data-dir="up" aria-label="Move up"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>'
+    + '<button type="button" class="go-prec-nudge" data-dir="down" aria-label="Move down"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
+    + '<button type="button" class="go-prec-nudge" data-dir="right" aria-label="Move right"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'
+    + '<button type="button" class="go-prec-cancel"></button>'
+    + '<button type="button" class="go-prec-ok"></button>'
+    + '</div>';
+  document.body.appendChild(bar);
+  bar.querySelectorAll<HTMLButtonElement>('.go-prec-nudge').forEach((btn) => {
+    btn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      if (pendingPlace < 0) return;
+      const dir = btn.dataset.dir as NudgeDir;
+      pendingPlace = nudgeGoTarget(pendingPlace, dir, state.size);
+      if (pendingPlace < 0 || state.go.board[pendingPlace] !== 0) { resetPrecisionTarget(); return; }
+      syncPrecisionUi();
+    });
+  });
+  bar.querySelector<HTMLButtonElement>('.go-prec-cancel')?.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    resetPrecisionTarget();
+  });
+  bar.querySelector<HTMLButtonElement>('.go-prec-ok')?.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    confirmPendingPlace();
+  });
+
+  const loupe = document.createElement('div');
+  loupe.className = 'go-loupe';
+  loupe.id = 'go-loupe';
+  loupe.hidden = true;
+  loupe.setAttribute('aria-hidden', 'true');
+  loupe.innerHTML = '<div class="go-loupe-inner"></div><div class="go-loupe-cross"></div><span class="go-loupe-tag"></span>';
+  document.body.appendChild(loupe);
+
+  precisionBarEl = bar;
+  loupeEl = loupe;
+  return { bar, loupe };
+}
+
+function confirmPendingPlace(): void {
+  if (pendingPlace < 0 || !precisionActiveContext()) { resetPrecisionTarget(); return; }
+  const target = pendingPlace;
+  const ok = placeLocal(target);
+  if (ok) {
+    pendingPlace = -1;
+    syncPrecisionUi();
+  } else if (canHumanMove()) {
+    // 禁自杀 / 打劫禁着：保留候选点让用户微调相邻交点
+    toast(t('bg.bg_go_step3_t', 'Mind ko & suicide'));
+    syncPrecisionUi();
+  } else {
+    pendingPlace = -1;
+    syncPrecisionUi();
+  }
+}
+
+function syncPrecisionUi(): void {
+  const valid = precisionActiveContext() && pendingPlace >= 0 && pendingPlace < state.size * state.size
+    && state.go.board[pendingPlace] === 0;
+  const boardSvg = boardEl.querySelector('svg');
+  const ringSel = '.go-pending-ring';
+  boardSvg?.querySelector(ringSel)?.remove();
+
+  if (!valid || !boardSvg) {
+    if (precisionBarEl) precisionBarEl.hidden = true;
+    if (loupeEl) loupeEl.hidden = true;
+    return;
+  }
+  const { bar, loupe } = ensurePrecisionUi();
+  const gx = pendingPlace % state.size;
+  const gy = Math.floor(pendingPlace / state.size);
+  const [vx, vy] = goIntersectionViewXY(state.size, gx, gy);
+
+  // 主板候选环
+  boardSvg.querySelector(ringSel)?.remove();
+  const c = document.createElementNS(SVG_NS, 'circle');
+  c.setAttribute('class', 'go-pending-ring');
+  c.setAttribute('cx', String(vx));
+  c.setAttribute('cy', String(vy));
+  c.setAttribute('r', '13');
+  c.setAttribute('fill', 'rgba(245, 158, 11, .22)');
+  c.setAttribute('stroke', '#F59E0B');
+  c.setAttribute('stroke-width', '3.5');
+  boardSvg.appendChild(c);
+
+  // 文案与按钮标签（全部复用既有 i18n 键）
+  bar.querySelector('.go-prec-label')!.textContent = t('bg.bg_go_step1_t', 'Place a stone');
+  bar.querySelector('.go-prec-coord')!.textContent = notation(state.size, pendingPlace);
+  bar.querySelector('.go-prec-cancel')!.textContent = t('bg.bg_go_cancel', 'Cancel');
+  bar.querySelector('.go-prec-ok')!.textContent = t('common.confirm', 'Confirm');
+  bar.hidden = false;
+
+  // Loupe：克隆当前棋盘 SVG 等比放大，目标点精确落中心
+  const L = loupe.offsetWidth || 156;
+  const zoom = 2.9;
+  const svgRect = boardSvg.getBoundingClientRect();
+  const S = Math.min(svgRect.width, svgRect.height);
+  if (S > 0) {
+    const W = S * zoom;
+    const inner = loupe.querySelector<HTMLElement>('.go-loupe-inner')!;
+    inner.style.width = W + 'px';
+    inner.style.height = W + 'px';
+    inner.style.left = (L / 2 - (vx / GO_VIEW_SIZE) * W).toFixed(1) + 'px';
+    inner.style.top = (L / 2 - (vy / GO_VIEW_SIZE) * W).toFixed(1) + 'px';
+    inner.innerHTML = boardSvg.outerHTML;
+    const cloneSvg = inner.querySelector('svg');
+    if (cloneSvg) {
+      cloneSvg.querySelector(ringSel)?.remove();
+      cloneSvg.removeAttribute('width');
+      cloneSvg.removeAttribute('height');
+      cloneSvg.setAttribute('style', 'width:100%;height:100%;max-width:none;max-height:none');
+    }
+    const tag = loupe.querySelector<HTMLElement>('.go-loupe-tag')!;
+    tag.textContent = notation(state.size, pendingPlace);
+    loupe.hidden = false;
+    const barTop = bar.getBoundingClientRect().top;
+    const pos = computeLoupePlacement(gx, gy, state.size, svgRect, L, window.innerWidth, window.innerHeight, barTop - 8);
+    loupe.style.left = pos.left + 'px';
+    loupe.style.top = pos.top + 'px';
+  } else {
+    loupe.hidden = true;
+  }
+}
+
+function openArenaLeaveCard(): void {
+  if (state.over || state.screen !== 'match') { exitMatchToLobby(); return; }
+  levelCard.hidden = true;
+  leaveCard.hidden = false;
+  document.getElementById('go-leave-stay')?.focus({ preventScroll: true });
+}
+
+function togglePrecisionAssist(): void {
+  precisionOn = !precisionOn;
+  pendingPlace = -1;
+  ghost = -1;
+  syncPrecisionUi();
+  renderBoard();
+}
+
+const buildExtraGoSheetItems = (): ArenaSheetItem[] => [
+  {
+    id: 'precision',
+    icon: 'sparkles',
+    label: () => t('bg.bg_go_step1_t', 'Place a stone'),
+    checked: precisionOn,
+    closeOnSelect: false,
+    onSelect: togglePrecisionAssist,
+  },
+  {
+    id: 'situation',
+    icon: 'check',
+    label: () => t('bg.bg_go_situation_aria', 'Situation overlay'),
+    checked: state.showSituation,
+    closeOnSelect: false,
+    onSelect: () => situationBtn.click(),
+  },
+  {
+    id: 'scorePanel',
+    icon: 'trophy',
+    label: () => t('bg.bg_go_score_panel_aria', 'Score breakdown'),
+    onSelect: () => scorePanelBtn.click(),
+  },
+];
+
+arenaShell = mountBoardArenaShell({
+  soundBtn,
+  rulesUrl: '/how-to-play/go/',
+  openLeaveCard: openArenaLeaveCard,
+  isActive: () => !arenaExiting && (!matchEl.hidden || !endEl.hidden),
+  isMatchScreen: () => !matchEl.hidden && state.reviewAt === null && !state.counting,
+  statusText: () => (state.counting ? t('bg.bg_go_count_ok', 'Confirm score') : (turnEl.textContent || '').trim()),
+  onBack: () => {
+    if (state.over) exitMatchToLobby();
+    else if (!leaveCard.hidden) stayInGame();
+    else openArenaLeaveCard();
+  },
+  extraSheetItems: buildExtraGoSheetItems,
+  dockItems: [
+    {
+      id: 'undo', icon: 'undo', label: () => t('bg.bg_go_undo', 'Undo'),
+      disabled: () => state.over || state.reviewAt !== null || state.counting || state.history.length === 0,
+      onSelect: () => { resetPrecisionTarget(); $<HTMLButtonElement>('go-undo').click(); },
+    },
+    {
+      id: 'pass', icon: 'play', label: () => t('bg.bg_go_pass', 'Pass'),
+      hidden: () => state.counting,
+      disabled: () => !canHumanMove(),
+      onSelect: () => { resetPrecisionTarget(); $<HTMLButtonElement>('go-pass').click(); },
+    },
+    {
+      id: 'level', icon: 'settings', label: () => t('bg.bg_go_level', 'Level'),
+      hidden: () => levelBtn.hidden || state.counting,
+      disabled: () => state.over,
+      onSelect: () => { levelBtn.click(); },
+    },
+    {
+      id: 'replay', icon: 'rotate', label: () => t('bg.bg_go_replay', 'Replay'),
+      hidden: () => state.counting,
+      disabled: () => state.moves.length === 0 || (state.mode === 'ranked' && !state.over),
+      onSelect: () => { resetPrecisionTarget(); $<HTMLButtonElement>('go-replay').click(); },
+    },
+    {
+      id: 'resign', icon: 'flag', danger: true,
+      label: () => (state.resignArmed ? t('bj.confirm_resign', 'Confirm?') : t('bj.resign', 'Resign')),
+      hidden: () => state.counting,
+      disabled: () => state.over,
+      onSelect: () => { resetPrecisionTarget(); resignBtn.click(); },
+    },
+  ],
+});
+
 mountExportButton({
   game: 'go',
   ext: 'sgf',

@@ -22,6 +22,8 @@ export interface BoardArenaShellOptions extends BoardArenaSheetOptions {
   statusText: () => string;
   onBack: () => void;
   dockItems: ArenaDockItem[];
+  /** 追加到 Sheet 的棋类专属开关/动作（插入在 rules 之前；传函数可保持 checked 实时刷新） */
+  extraSheetItems?: ArenaSheetItem[] | (() => ArenaSheetItem[]);
 }
 
 export function createBoardArenaSheetItems(opts: BoardArenaSheetOptions): ArenaSheetItem[] {
@@ -99,6 +101,13 @@ export function mountBoardArenaShell(opts: BoardArenaShellOptions): ArenaShellHa
       hudRegion: () => t('common.settings'),
       dockRegion: () => t('common.settings'),
     },
-    sheetItems: () => createBoardArenaSheetItems(opts),
+    sheetItems: () => {
+      const base = createBoardArenaSheetItems(opts);
+      const extra = typeof opts.extraSheetItems === 'function' ? opts.extraSheetItems() : (opts.extraSheetItems ?? []);
+      if (!extra.length) return base;
+      const idx = base.findIndex((i) => i.id === 'rules');
+      const at = idx >= 0 ? idx : base.length;
+      return [...base.slice(0, at), ...extra, ...base.slice(at)];
+    },
   });
 }
