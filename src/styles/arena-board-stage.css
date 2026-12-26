@@ -1,0 +1,497 @@
+/* ============================================================
+ * BoardDuel · T5 多棋沉浸舞台皮肤（非锁文件 · 未分层）
+ * 适用批次 1：Gomoku (#go-*) / Tic-Tac-Toe (#tt-*) / Connect4 (#c4-*)。
+ * 与 Chess arena-stage.css 同源范式，独立文件零改动 T3 已上线 Chess。
+ * 铁律：
+ *  - 绝不整层隐藏 .bd-side（leaveCard / levelCard / 提示与求和卡均在其中）
+ *  - 对 #*-match / #*-end / .go-levelcard 的 display:flex/grid/block !important 必带 :not([hidden])
+ *  - 不使用 @layer、不声明 --brand-*；弹层与回放条 z-index 使用 --arena-z-* 标尺
+ * ============================================================ */
+
+html[data-arena="match"],
+html[data-arena="match"] body.home-v2 {
+  background-color: var(--arena-bg) !important;
+  color: var(--arena-text) !important;
+  overflow: hidden !important;
+}
+html[data-arena="match"] body.home-v2.bd-in-match {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  overflow: hidden !important;
+}
+html[data-arena="match"] body.home-v2 .bd-main,
+html[data-arena="match"] body.home-v2.bd-in-match .bd-main,
+html[data-arena="match"] body.home-v2.rail .bd-main {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto !important;
+  width: 100% !important;
+  max-width: 1120px !important;
+  height: 100dvh !important;
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: calc(72px + var(--arena-safe-top)) max(16px, var(--arena-safe-left)) calc(88px + var(--arena-safe-bottom)) max(16px, var(--arena-safe-right)) !important;
+}
+html[data-arena="match"] body.home-v2 .bd-hero,
+html[data-arena="match"] body.home-v2 .bd-how,
+html[data-arena="match"] body.home-v2 .bd-howto,
+html[data-arena="match"] body.home-v2 .bd-foot,
+html[data-arena="match"] .sidebar,
+html[data-arena="match"] .topbar,
+html[data-arena="match"] .overlay {
+  display: none !important;
+}
+
+/* 对局主段：精确隐藏冗余状态卡/控制行/返回条，保留弹层与回放条 */
+html[data-arena="match"] body.home-v2 #go-match:not([hidden]),
+html[data-arena="match"] body.home-v2 #tt-match:not([hidden]),
+html[data-arena="match"] body.home-v2 #c4-match:not([hidden]) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html[data-arena="match"] body.home-v2 .bd-play,
+html[data-arena="match"] body.home-v2.bd-in-match .bd-play,
+html[data-arena="match"] body.home-v2 .bd-side,
+html[data-arena="match"] body.home-v2.bd-in-match .bd-side {
+  display: contents !important;
+}
+html[data-arena="match"] body.home-v2 .go-status-card,
+html[data-arena="match"] body.home-v2 .go-recorder,
+html[data-arena="match"] body.home-v2 .go-controls,
+html[data-arena="match"] body.home-v2 .go-chat,
+html[data-arena="match"] body.home-v2 #go-back-lobby,
+html[data-arena="match"] body.home-v2 #tt-back-lobby,
+html[data-arena="match"] body.home-v2 #c4-back-lobby {
+  display: none !important;
+}
+
+/* 双棋钟：紧凑高对比暗色胶囊 */
+html[data-arena="match"] body.home-v2 .go-clocks {
+  order: 0;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: min(100%, 540px) !important;
+  margin: 0 !important;
+}
+html[data-arena="match"] body.home-v2 .go-clocks::before { content: none !important; }
+html[data-arena="match"] body.home-v2 .go-clock {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  min-height: 52px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 8px 14px !important;
+  border-radius: 16px !important;
+  background: var(--arena-scrim-dark) !important;
+  border: 1px solid var(--arena-glass-border) !important;
+  box-shadow: none !important;
+  color: var(--arena-text) !important;
+}
+html[data-arena="match"] body.home-v2 .go-clock.is-active {
+  border-color: var(--arena-accent) !important;
+  background: var(--arena-scrim-dark) !important;
+  box-shadow: 0 0 24px -8px var(--ambient-1) !important;
+}
+html[data-arena="match"] body.home-v2 .go-avatar { display: none !important; }
+html[data-arena="match"] body.home-v2 .go-clock-who {
+  font-size: 0.72rem !important;
+  letter-spacing: 0.04em !important;
+  color: var(--arena-text-muted) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+html[data-arena="match"] body.home-v2 .go-clock-time {
+  font-size: 1.06rem !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--arena-text) !important;
+}
+html[data-arena="match"] body.home-v2 .go-clock.is-active .go-clock-time,
+html[data-arena="match"] body.home-v2 .go-clock.is-active .go-clock-who {
+  color: var(--arena-accent) !important;
+}
+
+/* 好友房邀请卡暗场化（仅在出现时可见） */
+html[data-arena="match"] body.home-v2 .go-invite {
+  order: 0;
+  width: min(100%, 540px) !important;
+  background: var(--arena-bg-elev) !important;
+  color: var(--arena-text) !important;
+  border-color: var(--arena-glass-border) !important;
+}
+html[data-arena="match"] body.home-v2 .go-invite * { color: inherit; }
+
+/* 棋盘舞台框：同心圆角 + 环境光晕，尺寸严格避让 HUD/Dock */
+html[data-arena="match"] body.home-v2 .bd-board-wrap {
+  order: 1;
+  flex: 0 0 auto !important;
+  width: min(calc(100vw - 32px - var(--arena-safe-left) - var(--arena-safe-right)), calc(100dvh - 226px - var(--arena-safe-top) - var(--arena-safe-bottom)), 560px) !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: calc(100dvh - 226px - var(--arena-safe-top) - var(--arena-safe-bottom)) !important;
+  aspect-ratio: 1 !important;
+  margin: 0 !important;
+  padding: 8px !important;
+  border-radius: 26px !important;
+  background: linear-gradient(145deg, #242A46, #15192C) !important;
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+  box-shadow: 0 28px 72px -20px rgba(0, 0, 0, .78), 0 0 80px -26px var(--ambient-1), inset 0 1px 0 rgba(255, 255, 255, .12) !important;
+  align-self: center !important;
+  justify-self: center !important;
+}
+html[data-arena="match"] body.home-v2 .bd-board-wrap #bd-board,
+html[data-arena="match"] body.home-v2.bd-in-match .bd-board-wrap #bd-board {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html[data-arena="match"] body.home-v2 .bd-board-wrap #bd-board > svg,
+html[data-arena="match"] body.home-v2 .bd-board-wrap svg {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  border-radius: 18px;
+  display: block;
+}
+
+/* Connect 4：6×7 竖列棋盘保持 7:6 自然宽高比，绝不压扁为正方形 */
+html[data-arena="match"] body.home-v2 #c4-match .bd-board-wrap {
+  aspect-ratio: 7 / 6 !important;
+  width: min(calc(100vw - 32px - var(--arena-safe-left) - var(--arena-safe-right)), calc((100dvh - 226px - var(--arena-safe-top) - var(--arena-safe-bottom)) * 7 / 6), 600px) !important;
+  max-height: calc(100dvh - 226px - var(--arena-safe-top) - var(--arena-safe-bottom)) !important;
+}
+html[data-arena="match"] body.home-v2 #c4-match .bd-board-wrap #bd-board {
+  aspect-ratio: 7 / 6 !important;
+}
+html[data-arena="match"] body.home-v2 .c4-board {
+  --c4-plate: #182466;
+  --c4-bg: #24368E;
+  --c4-edge: rgba(129, 140, 248, .45);
+  --c4-hole: rgba(10, 16, 44, .85);
+  --c4-p1: #FF5A36;
+  --c4-p2: #2AD4D9;
+}
+
+/* 暖枫木质五子棋盘面（与 Chess 暖枫舞台同族，高对比深棕格线） */
+html[data-arena="match"] body.home-v2 #go-match .go-board {
+  --go-board-bg: #D8A564;
+  --go-grid: rgba(74, 44, 16, .62);
+  --go-frame: #B97F3F;
+  --go-frame-edge: rgba(58, 32, 10, .45);
+  --go-ghost: rgba(58, 32, 10, .78);
+}
+
+/* 井字棋暗场棋盘：深靛蓝底 + 白 X / 琥珀 O */
+html[data-arena="match"] body.home-v2 .ttt-board {
+  --ttt-bg: #182038;
+  --ttt-grid: rgba(167, 139, 250, .42);
+  --ttt-x: #F8FAFC;
+  --ttt-o: #FBBF24;
+}
+
+/* 复盘回放时 HUD/Dock 隐藏（由 isMatchScreen 控制），给回放条留足纵向预算 */
+html[data-arena="match"] body.home-v2.bd-replay .bd-board-wrap {
+  width: min(calc(100vw - 32px - var(--arena-safe-left) - var(--arena-safe-right)), calc(100dvh - 300px - var(--arena-safe-top) - var(--arena-safe-bottom)), 560px) !important;
+  max-height: calc(100dvh - 300px - var(--arena-safe-top) - var(--arena-safe-bottom)) !important;
+}
+
+/* 复盘回放条（出现时在棋盘下方） */
+html[data-arena="match"] body.home-v2 .go-replaybar {
+  order: 2;
+  width: min(100%, 440px) !important;
+  margin: 0 auto !important;
+  padding: 10px !important;
+  background: var(--arena-scrim-dark) !important;
+  border: 1px solid var(--arena-glass-border) !important;
+  border-radius: 18px !important;
+  color: var(--arena-text) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .4) !important;
+}
+html[data-arena="match"] body.home-v2 .go-rp-btn {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  color: var(--arena-text) !important;
+  background: rgba(255, 255, 255, .06) !important;
+  border-color: var(--arena-glass-border) !important;
+  border-radius: 12px !important;
+}
+html[data-arena="match"] body.home-v2 .go-rp-pos { color: var(--arena-text-muted) !important; font-size: .8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+html[data-arena="match"] body.home-v2 .go-rp-range { accent-color: var(--arena-accent); min-height: 44px; }
+html[data-arena="match"] body.home-v2 .go-rp-row { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+html[data-arena="match"] body.home-v2 .arena-dock:not(:has(.arena-dock-btn:not([hidden]))) { display: none !important; }
+
+/* 5 枚 Dock 同排时（如五子棋）按钮弹性收缩且文字在行内省略，360/390 无横溢 */
+html[data-arena="match"] body.home-v2 .arena-dock .arena-dock-btn {
+  min-width: 0 !important;
+  flex: 1 1 0 !important;
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+}
+html[data-arena="match"] body.home-v2 .arena-dock .arena-dock-label { max-width: 100% !important; }
+
+/* 等级 / 求和 / 悔棋确认 / 离开确认弹层统一暗场玻璃卡（z-index 1220 高于 HUD/Dock/Sheet） */
+html[data-arena="match"] body.home-v2 .go-levelcard:not([hidden]) {
+  display: flex !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: var(--arena-z-modal) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px !important;
+  margin: 0 !important;
+  background: rgba(8, 10, 20, .62) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html[data-arena="match"] body.home-v2 .go-level-panel {
+  width: 100% !important;
+  max-width: 360px !important;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  background: var(--arena-bg-elev) !important;
+  color: var(--arena-text) !important;
+  border: 1px solid var(--arena-glass-border) !important;
+  border-radius: 24px !important;
+  padding: 20px !important;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, .55) !important;
+}
+html[data-arena="match"] body.home-v2 .go-hintcard-h { color: var(--arena-text) !important; font-size: 1.05rem; }
+html[data-arena="match"] body.home-v2 .go-level-panel .go-hintcard-h button,
+html[data-arena="match"] body.home-v2 .go-level-panel > button:first-child,
+html[data-arena="match"] body.home-v2 #go-hintcard .go-hintcard-h button {
+  min-width: 44px !important;
+  min-height: 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, .06) !important;
+  color: var(--arena-text-muted) !important;
+  font-size: 1.15rem !important;
+  flex: none;
+}
+html[data-arena="match"] body.home-v2 .go-level-opts { display: flex !important; flex-direction: column; gap: 8px !important; }
+html[data-arena="match"] body.home-v2 .go-level-opt {
+  min-height: 48px !important;
+  background: rgba(255, 255, 255, .05) !important;
+  border: 1px solid rgba(255, 255, 255, .1) !important;
+  color: var(--arena-text) !important;
+  border-radius: 14px !important;
+  font-size: 0.98rem;
+}
+html[data-arena="match"] body.home-v2 .go-level-opt b { color: var(--arena-text) !important; }
+html[data-arena="match"] body.home-v2 .go-level-opt span { color: var(--arena-text-muted) !important; }
+html[data-arena="match"] body.home-v2 .go-level-opt.is-cur { border-color: var(--arena-accent) !important; background: rgba(56, 189, 248, .12) !important; }
+html[data-arena="match"] body.home-v2 .go-level-opt.is-cur::after { color: var(--arena-accent) !important; }
+html[data-arena="match"] body.home-v2 .go-leave-note { color: var(--arena-text-muted) !important; line-height: 1.55; }
+html[data-arena="match"] body.home-v2 .go-leave-acts .go-btn {
+  min-height: 48px !important;
+  border-radius: 14px !important;
+}
+html[data-arena="match"] body.home-v2 .go-leave-acts .go-btn.is-primary {
+  background: var(--arena-cta-bg) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+html[data-arena="match"] body.home-v2 .go-leave-acts .go-btn.is-danger {
+  background: var(--arena-danger-bg) !important;
+  color: var(--arena-danger) !important;
+  border-color: transparent !important;
+}
+
+/* 五子棋引擎提示板：悬浮于 Dock 上方的玻璃小卡，不遮棋盘中心与主按钮 */
+html[data-arena="match"] body.home-v2 #go-hintcard:not([hidden]) {
+  position: fixed !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: calc(102px + var(--arena-safe-bottom)) !important;
+  transform: translateX(-50%);
+  width: min(calc(100vw - 32px), 340px) !important;
+  max-height: 34dvh;
+  overflow-y: auto;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  z-index: var(--arena-z-sheet) !important;
+  border-radius: 20px !important;
+  background: var(--arena-bg-elev) !important;
+  color: var(--arena-text) !important;
+  border: 1px solid var(--arena-glass-border) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .55) !important;
+}
+html[data-arena="match"] body.home-v2 #go-hintcard .go-hintcard-h { color: var(--arena-text) !important; margin-bottom: 4px; }
+html[data-arena="match"] body.home-v2 #go-hintcard .go-hint-list { gap: 4px; }
+html[data-arena="match"] body.home-v2 #go-hintcard .go-hint-row { color: var(--arena-text) !important; font-size: .88rem; min-height: 24px; }
+html[data-arena="match"] body.home-v2 #go-hintcard .go-hint-rank,
+html[data-arena="match"] body.home-v2 #go-hintcard .go-hint-note { color: var(--arena-text-muted) !important; }
+html[data-arena="match"] body.home-v2 #go-hintcard .go-hint-sq,
+html[data-arena="match"] body.home-v2 #go-hintcard .go-hint-w { color: var(--arena-text) !important; }
+html[data-arena="match"] body.home-v2 #go-hintcard .go-hint-bar { background: rgba(255, 255, 255, .12) !important; }
+html[data-arena="match"] body.home-v2 #go-hintcard .go-hint-bar i { background: var(--arena-accent) !important; }
+html[data-arena="match"] body.home-v2 .go-hint-legend {
+  background: var(--arena-scrim-dark) !important;
+  color: var(--arena-text) !important;
+  border-color: var(--arena-glass-border) !important;
+}
+
+/* 排位排队层：居中玻璃卡（含取消按钮 ≥48px，覆盖 HUD/Dock） */
+html[data-arena="match"] body.home-v2 .go-queue:not([hidden]) {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: var(--arena-z-modal) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 20px !important;
+  background: rgba(8, 10, 20, .58) !important;
+}
+html[data-arena="match"] body.home-v2 .go-queue .go-queue-inner {
+  width: 100% !important;
+  max-width: 360px !important;
+  margin: 0 !important;
+  padding: 24px 22px !important;
+  border-radius: 24px !important;
+  background: var(--arena-bg-elev) !important;
+  color: var(--arena-text) !important;
+  border: 1px solid var(--arena-glass-border) !important;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, .55) !important;
+}
+html[data-arena="match"] body.home-v2 .go-queue-text b { color: var(--arena-text) !important; }
+html[data-arena="match"] body.home-v2 .go-queue-text span { color: var(--arena-text-muted) !important; }
+html[data-arena="match"] body.home-v2 #go-queue-cancel {
+  min-height: 48px !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, .07) !important;
+  color: var(--arena-text) !important;
+}
+
+/* 结算覆盖层：舞台保留暗场，玻璃结算卡居中（z-index 1150，高于 Dock；打开时 HUD/Dock 隐藏） */
+html[data-arena="match"] body.home-v2 #go-end:not([hidden]),
+html[data-arena="match"] body.home-v2 #tt-end:not([hidden]),
+html[data-arena="match"] body.home-v2 #c4-end:not([hidden]) {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: var(--arena-z-end) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 24px !important;
+  margin: 0 !important;
+  background: rgba(8, 10, 20, .6) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+html[data-arena="match"] body.home-v2 #go-end .go-endbar,
+html[data-arena="match"] body.home-v2 #tt-end .go-endbar,
+html[data-arena="match"] body.home-v2 #c4-end .go-endbar {
+  width: 100% !important;
+  max-width: 420px !important;
+  margin: 0 !important;
+  padding: 30px 26px !important;
+  background: var(--arena-scrim-dark) !important;
+  border: 1px solid var(--arena-glass-border) !important;
+  border-radius: 28px !important;
+  color: var(--arena-text) !important;
+  box-shadow: 0 32px 90px -20px rgba(0, 0, 0, .8), 0 0 80px -24px var(--ambient-2), inset 0 1px 0 rgba(255, 255, 255, .1) !important;
+}
+html[data-arena="match"] body.home-v2 .go-end-main { display: flex; flex-direction: column; gap: 8px; text-align: center; }
+html[data-arena="match"] body.home-v2 .go-end-verdict { color: var(--arena-text) !important; font-size: 1.85rem !important; font-weight: 800 !important; }
+html[data-arena="match"] body.home-v2 .go-end-verdict.is-win { color: var(--arena-accent) !important; }
+html[data-arena="match"] body.home-v2 .go-end-verdict.is-loss { color: var(--arena-danger) !important; }
+html[data-arena="match"] body.home-v2 .go-end-verdict.is-draw { color: var(--arena-amber) !important; }
+html[data-arena="match"] body.home-v2 .go-end-line { color: var(--arena-text-muted) !important; }
+html[data-arena="match"] body.home-v2 #go-end:not([hidden]) .go-end-acts,
+html[data-arena="match"] body.home-v2 #tt-end:not([hidden]) .go-end-acts,
+html[data-arena="match"] body.home-v2 #c4-end:not([hidden]) .go-end-acts { display: flex !important; flex-direction: column !important; gap: 10px !important; margin-top: 22px !important; width: 100%; }
+html[data-arena="match"] body.home-v2 #go-end .go-end-acts .go-btn,
+html[data-arena="match"] body.home-v2 #tt-end .go-end-acts .go-btn,
+html[data-arena="match"] body.home-v2 #c4-end .go-end-acts .go-btn {
+  width: 100% !important;
+  min-height: 50px !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, .07) !important;
+  color: var(--arena-text) !important;
+  border-color: rgba(255, 255, 255, .1) !important;
+}
+html[data-arena="match"] body.home-v2 #go-end .go-end-acts .go-btn.is-primary,
+html[data-arena="match"] body.home-v2 #tt-end .go-end-acts .go-btn.is-primary,
+html[data-arena="match"] body.home-v2 #c4-end .go-end-acts .go-btn.is-primary {
+  background: var(--arena-cta-bg) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+
+/* Toast 暗场化 */
+html[data-arena="match"] body.home-v2 .bd-toast-item {
+  background: var(--arena-bg-elev) !important;
+  color: var(--arena-text) !important;
+  border-color: var(--arena-glass-border) !important;
+}
+
+/* Cookie 合规层避让：移到顶部 HUD 下方，按钮 ≥44px 合规不遮 Dock */
+html[data-arena="match"] .duel-consent {
+  top: calc(64px + var(--arena-safe-top));
+  bottom: auto !important;
+  left: 12px;
+  right: 12px;
+  background: var(--arena-bg-elev) !important;
+  color: var(--arena-text) !important;
+  border-radius: 16px;
+  border: 1px solid var(--arena-glass-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+html[data-arena="match"] .duel-consent .dc-inner { padding: 8px 12px; gap: 10px; max-width: none; }
+html[data-arena="match"] .duel-consent .dc-text { color: var(--arena-text-muted) !important; font-size: 12px !important; line-height: 1.35 !important; -webkit-line-clamp: 2; }
+html[data-arena="match"] .duel-consent .dc-actions button { min-height: 44px; padding: 6px 12px !important; font-size: 12px !important; }
+
+@media (max-height: 520px) {
+  html[data-arena="match"] body.home-v2 .go-clock { min-height: 40px !important; padding: 3px 10px !important; }
+  html[data-arena="match"] body.home-v2 .go-clock-who { font-size: 0.62rem !important; }
+  html[data-arena="match"] body.home-v2 .go-clock-time { font-size: 0.9rem !important; }
+  html[data-arena="match"] body.home-v2 .go-clocks { gap: 8px !important; }
+  html[data-arena="match"] body.home-v2 #go-match:not([hidden]),
+  html[data-arena="match"] body.home-v2 #tt-match:not([hidden]),
+  html[data-arena="match"] body.home-v2 #c4-match:not([hidden]) { gap: 4px !important; }
+  html[data-arena="match"] body.home-v2 .bd-board-wrap {
+    width: min(calc(100vw - 24px - var(--arena-safe-left) - var(--arena-safe-right)), calc(100dvh - 202px - var(--arena-safe-top) - var(--arena-safe-bottom))) !important;
+    max-width: 100% !important;
+    max-height: calc(100dvh - 202px - var(--arena-safe-top) - var(--arena-safe-bottom)) !important;
+  }
+  html[data-arena="match"] body.home-v2 #c4-match .bd-board-wrap {
+    width: min(calc(100vw - 24px - var(--arena-safe-left) - var(--arena-safe-right)), calc((100dvh - 202px - var(--arena-safe-top) - var(--arena-safe-bottom)) * 7 / 6)) !important;
+    max-height: calc(100dvh - 202px - var(--arena-safe-top) - var(--arena-safe-bottom)) !important;
+  }
+  html[data-arena="match"] body.home-v2.bd-replay .bd-board-wrap {
+    width: min(calc(100vw - 24px - var(--arena-safe-left) - var(--arena-safe-right)), calc(100dvh - 290px - var(--arena-safe-top) - var(--arena-safe-bottom))) !important;
+    max-height: calc(100dvh - 290px - var(--arena-safe-top) - var(--arena-safe-bottom)) !important;
+  }
+  html[data-arena="match"] body.home-v2 .arena-dock-btn { min-height: 46px; padding-top: 3px; padding-bottom: 3px; }
+  html[data-arena="match"] body.home-v2 #go-hintcard:not([hidden]) { max-height: 52dvh; bottom: calc(76px + var(--arena-safe-bottom)) !important; }
+}
