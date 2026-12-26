@@ -147,6 +147,9 @@ html[data-theme="dark"] body.home-v2 .nav-item { color: var(--mute); }
 html[data-theme="dark"] body.home-v2 .nav-item:hover { background: var(--ink3); color: var(--paper); }
 html[data-theme="dark"] body.home-v2 .nav-item.active { background: var(--brand-soft); color: var(--brand-bright); }
 html[data-theme="dark"] body.home-v2 .sb-theme { color: var(--amber); }
+/* 暗色 --brand 为提亮档 #818CF8，白字压上去仅 2.98:1（hover --brand-bright 更低），改用 --brand-600/700 */
+html[data-theme="dark"] body.home-v2 .btn-login { background: #4F46E5; color: #FFFFFF; }
+html[data-theme="dark"] body.home-v2 .btn-login:hover { background: #4338CA; }
 html[data-theme="dark"] body.home-v2 .topbar { background: rgba(18, 19, 31, .92); border-bottom-color: var(--line); }
 html[data-theme="dark"] body.home-v2 .burger { background: var(--ink3); border-color: var(--line); }
 html[data-theme="dark"] body.home-v2 .burger svg { stroke: var(--paper); }

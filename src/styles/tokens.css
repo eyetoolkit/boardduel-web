@@ -17,7 +17,7 @@
   --ink3: var(--bg-subtle);
   --paper: var(--text);
   --mute: var(--text-muted);
-  --mute2: #8A90A8;
+  --mute2: #5B6079; /* AA: 6.19:1 on #FFFFFF (was #8A90A8 at 3.16:1, failed .nav-group/.sb-copy) */
   --line2: var(--border-strong);
   --brand-bright: var(--brand-700);
   --brand-soft: var(--brand-50);
@@ -27,7 +27,7 @@
 }
 
 html[data-theme="dark"] {
-  --mute2: #6B7090;
+  --mute2: #A5ACC8; /* AA: 7.53:1 on #1A1B2E (was #6B7090 at 3.5:1) */
   /* app pages historically use --brand as dark accent (lighter indigo) */
   --brand: #818CF8;
   --brand-bright: #A5B4FC;
