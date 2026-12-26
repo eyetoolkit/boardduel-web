@@ -1,4 +1,10 @@
 import { decideEscapeAction, runEscapeLeave } from '../../shared/esc-leave';
+import '../../styles/arena-tokens.css';
+import '../../styles/arena-skin.css';
+import '../../styles/arena-ios-feel.css';
+import { applyMotionPref } from '../../shared/motion-pref';
+
+applyMotionPref();
 /**
  * BoardDuel · Chess (8×8) · arena 范式拷贝（2026-10-03）
  * ------------------------------------------------------------
