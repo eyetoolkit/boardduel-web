@@ -84,14 +84,12 @@ body.home-v2 .go-btn.is-primary {
 body.home-v2 .go-btn.is-primary:hover { background: #FBBF24; border-color: transparent; }
 
 /* 危险按钮 */
-body.home-v2 .go-btn.is-danger { color: #DC2626; }
-body.home-v2 .go-btn.is-danger:hover { border-color: #DC2626; background: #FFFFFF; }
+body.home-v2 .go-btn.is-danger { color: #B91C1C; }
+body.home-v2 .go-btn.is-danger:hover { border-color: #B91C1C; background: #FFFFFF; }
 /* Resign 二次确认态：红色脉冲，提示"再点一次才生效" */
-body.home-v2 .go-btn.is-confirm {
-  background: #EF4444; color: #fff; border-color: transparent;
-  animation: go-confirm-pulse 1s ease-in-out infinite;
-}
-@keyframes go-confirm-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .72; } }
+body.home-v2 .go-btn.is-confirm { background: #B91C1C; color: #FFFFFF; border-color: transparent; animation: go-confirm-pulse 1s ease-in-out infinite; }
+body.home-v2 .go-btn.is-confirm:hover { background: #B91C1C; color: #FFFFFF; border-color: transparent; }
+@keyframes go-confirm-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, .45); } 50% { box-shadow: 0 0 0 5px rgba(185, 28, 28, 0); } }
 
 /* Ranked 主推卡：琥珀顶 rail + 通栏（宽屏） */
 body.home-v2 .go-mode.feat { position: relative; overflow: hidden; border-color: var(--ember); }
@@ -504,3 +502,11 @@ body.home-v2 .go-leave-note {
 }
 body.home-v2 .go-leave-acts { display: flex; gap: 8px; margin-top: 14px; }
 body.home-v2 .go-leave-acts .go-btn { flex: 1; min-height: 42px; }
+
+/* ── 暗色按钮 hover / 危险按钮对比度（避免浅字落 #FFFFFF hover 底；AA ≥4.5:1） ── */
+html[data-theme="dark"] body.home-v2 .go-btn:hover { background: #222336; border-color: #3A3C5A; }
+html[data-theme="dark"] body.home-v2 .go-btn.is-danger { color: #F87171; }
+html[data-theme="dark"] body.home-v2 .go-btn.is-danger:hover { border-color: #F87171; background: #222336; color: #F87171; }
+
+html[data-theme="dark"] body.home-v2 .go-btn.is-confirm { background: #B91C1C; color: #FFFFFF; border-color: transparent; }
+html[data-theme="dark"] body.home-v2 .go-btn.is-confirm:hover { background: #B91C1C; color: #FFFFFF; border-color: transparent; }

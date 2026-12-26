@@ -147,3 +147,41 @@ test('P1-4 Board chess AI / Go AI: danger and primary .go-btn pass WCAG AA in li
   assert.ok(noteRule.includes('opacity: 1'), 'kg-load-note uses opacity: 1');
   assert.ok(noteRule.includes('var(--mute2)'), 'kg-load-note uses AA --mute2 color');
 });
+
+test('P1-4 Board other 5 game pages (via 4 paper skins): danger/confirm buttons and dark hover pass WCAG AA', () => {
+  const skins = [
+    ['tictactoe', 'src/styles/tictactoe-paper.css'],
+    ['connect4', 'src/styles/connect4-paper.css'],
+    ['reversi/checkers', 'src/styles/reversi-paper.css'],
+    ['gomoku', 'src/styles/gomoku-paper.css'],
+  ];
+  for (const [name, rel] of skins) {
+    const css = read(rel);
+    const dl = extractColor(css, 'body.home-v2 .go-btn.is-danger');
+    for (const bg of ['#F1F2FA', '#FFFFFF']) {
+      assert.ok(contrast(dl, bg) >= 4.5, `${name} danger light ${dl} on ${bg} = ${contrast(dl, bg).toFixed(2)}`);
+    }
+    const hBg = extractBg(css, 'html[data-theme="dark"] body.home-v2 .go-btn:hover');
+    assert.notEqual(hBg.toUpperCase(), '#FFFFFF', `${name} dark .go-btn:hover must not be white`);
+    assert.ok(contrast('#E8EAF4', hBg) >= 4.5, `${name} normal text on dark hover bg`);
+    const dd = extractColor(css, 'html[data-theme="dark"] body.home-v2 .go-btn.is-danger');
+    const ddHoverBg = extractBg(css, 'html[data-theme="dark"] body.home-v2 .go-btn.is-danger:hover');
+    for (const bg of ['#1A1B2E', ddHoverBg]) {
+      assert.ok(contrast(dd, bg) >= 4.5, `${name} danger dark ${dd} on ${bg} = ${contrast(dd, bg).toFixed(2)}`);
+    }
+  }
+
+  const gm = read('src/styles/gomoku-paper.css');
+  for (const sel of [
+    'body.home-v2 .go-btn.is-confirm',
+    'body.home-v2 .go-btn.is-confirm:hover',
+    'html[data-theme="dark"] body.home-v2 .go-btn.is-confirm',
+    'html[data-theme="dark"] body.home-v2 .go-btn.is-confirm:hover',
+  ]) {
+    const fg = extractColor(gm, sel);
+    const bg = extractBg(gm, sel);
+    assert.ok(contrast(fg, bg) >= 4.5, `${sel} ${fg} on ${bg} = ${contrast(fg, bg).toFixed(2)}`);
+  }
+  const pulse = gm.match(/@keyframes go-confirm-pulse\s*\{([^]*?)\n\}/)?.[1] || '';
+  assert.ok(pulse && !pulse.includes('opacity'), 'go-confirm-pulse must not dim text via opacity');
+});

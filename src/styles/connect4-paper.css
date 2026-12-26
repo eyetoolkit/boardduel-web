@@ -41,8 +41,8 @@ body.home-v2 .go-btn.is-primary {
   box-shadow: 0 8px 20px rgba(245, 158, 11, .28);
 }
 body.home-v2 .go-btn.is-primary:hover { background: #FBBF24; border-color: transparent; }
-body.home-v2 .go-btn.is-danger { color: #DC2626; }
-body.home-v2 .go-btn.is-danger:hover { border-color: #DC2626; background: #FFFFFF; }
+body.home-v2 .go-btn.is-danger { color: #B91C1C; }
+body.home-v2 .go-btn.is-danger:hover { border-color: #B91C1C; background: #FFFFFF; }
 
 body.home-v2 .go-avatar { display: none; }
 body.home-v2 .go-hint-legend {
@@ -290,3 +290,8 @@ html[data-theme="dark"] body.home-v2 .bd-hero .bd-dot { color: #FBBF24; }
 html[data-theme="dark"] body.home-v2 .go-hint-legend { box-shadow: 0 6px 16px rgba(0, 0, 0, .45); }
 html[data-theme="dark"] body.home-v2 .bd-toast-item { box-shadow: 0 8px 20px rgba(0, 0, 0, .5); }
 html[data-theme="dark"] body.home-v2 .c4-piece { filter: drop-shadow(0 1.3px 1.7px rgba(0, 0, 0, .55)); }
+
+/* ── 暗色按钮 hover / 危险按钮对比度（避免浅字落 #FFFFFF hover 底；AA ≥4.5:1） ── */
+html[data-theme="dark"] body.home-v2 .go-btn:hover { background: #222336; border-color: #3A3C5A; }
+html[data-theme="dark"] body.home-v2 .go-btn.is-danger { color: #F87171; }
+html[data-theme="dark"] body.home-v2 .go-btn.is-danger:hover { border-color: #F87171; background: #222336; color: #F87171; }
