@@ -54,7 +54,29 @@
 <link rel="stylesheet" href="/shared/consent.css?v=ph0-1">
 <link rel="stylesheet" href="/css/consent-pill.css?v=t8-1">
 <script src="/shared/analytics.js?v=ph0-1" defer></script>
-<link rel="stylesheet" href="/css/view-transition.css?v=t8-1">
+<style data-vt-opt-in>
+/* T8 跨页连续转场样式 —— 仅挂载于白名单稳定 DOM 页 HTML（首页与 8 款大厅）。
+   对局页与非白名单页不引入本文件，因此不会获得 @view-transition opt-in。 */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*) {
+    animation: none !important;
+  }
+}
+
+</style>
 </head>
 <body class="home-v2">
 
