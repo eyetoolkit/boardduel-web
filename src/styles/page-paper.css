@@ -193,7 +193,7 @@ body.home-v2 .pp-item {
 }
 body.home-v2 .pp-item .icon { font-size: 2rem; line-height: 1; }
 body.home-v2 .pp-item .nm { font-weight: 600; font-size: .92rem; }
-body.home-v2 .pp-item .cost { font-family: var(--disp); font-weight: 700; font-size: .9rem; color: var(--ember); }
+body.home-v2 .pp-item .cost { font-family: var(--disp); font-weight: 700; font-size: .9rem; color: #B45309; } /* AA on #FFFFFF (5.02:1; was --ember #F59E0B at 2.14:1) */
 body.home-v2 .pp-buy {
   margin-top: 4px; width: 100%; border: 1px solid var(--line); background: var(--ink3);
   color: var(--paper); border-radius: 11px; padding: 8px 0; font-family: var(--ui);
@@ -236,3 +236,4 @@ html[data-theme="dark"] body.home-v2 .t-gold { color: #E0B44A; }
 html[data-theme="dark"] body.home-v2 .t-plat { color: #3EC8CC; }
 html[data-theme="dark"] body.home-v2 .t-diamond { color: #A5B4FC; }
 html[data-theme="dark"] body.home-v2 .t-master { color: #C4B5FD; }
+html[data-theme="dark"] body.home-v2 .pp-item .cost { color: var(--ember); } /* keep bright amber on dark surface */
