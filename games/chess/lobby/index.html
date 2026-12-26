@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:89,fallback:"en"};</script>
+  <script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:90,fallback:"en"};</script>
   <script src="/i18n/i18n.js?v=70"></script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -60,34 +60,11 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
   <!-- 5 个模式卡图标（gomoku v5 同款：机器人/房子/闪电/双人/奖杯） -->
-  <symbol id="mi-engine" viewBox="0 0 24 24">
-    <rect x="4.5" y="7" width="15" height="11" rx="3" fill="none" stroke="#fff" stroke-width="1.6"/>
-    <circle cx="9" cy="12" r="1.1" fill="#fff"/>
-    <circle cx="15" cy="12" r="1.1" fill="#fff"/>
-    <path d="M9.5 15.4c.8.7 4.2.7 5 0" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
-    <path d="M12 7V4.6M9.8 4.6h4.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="mi-friend" viewBox="0 0 24 24">
-    <path d="M3.5 11.2L12 3.8l8.5 7.4V19c0 .8-.7 1.5-1.5 1.5h-13C5.2 20.5 4.5 19.8 4.5 19V11.2z" fill="#fff"/>
-    <rect x="9.5" y="14" width="5" height="6.5" rx=".5" fill="#7C3AED"/>
-    <rect x="6.5" y="12.5" width="2.5" height="2.5" rx=".3" fill="#7C3AED"/>
-    <rect x="15" y="12.5" width="2.5" height="2.5" rx=".3" fill="#7C3AED"/>
-  </symbol>
-  <symbol id="mi-random" viewBox="0 0 24 24">
-    <path d="M13.6 3L5 13.6h5.2l-1.4 7.4L19 10.4h-5.2L13.6 3z" fill="#fff"/>
-  </symbol>
-  <symbol id="mi-pass" viewBox="0 0 24 24">
-    <circle cx="8" cy="9" r="3.4" fill="#fff"/>
-    <path d="M2.6 20a5.4 5.4 0 0 1 10.8 0z" fill="#fff"/>
-    <circle cx="17" cy="10" r="2.8" fill="#F59E0B"/>
-    <path d="M13 20.4a4.6 4.6 0 0 1 9.2 0z" fill="#F59E0B"/>
-  </symbol>
-  <symbol id="mi-master" viewBox="0 0 24 24">
-    <path d="M7 4.5h10v7a5 5 0 0 1-10 0v-7z" fill="#fff"/>
-    <path d="M7 6.5H4.5C3.7 6.5 3 7.2 3 8v1.2c0 2 1.6 3.6 3.6 3.6M17 6.5h2.5c.8 0 1.5.7 1.5 1.5v1.2c0 2-1.6 3.6-3.6 3.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-    <rect x="10.5" y="18" width="3" height="2.4" rx=".4" fill="#fff"/>
-    <rect x="7.5" y="20.5" width="9" height="1.6" rx=".6" fill="#fff"/>
-  </symbol>
+  <symbol id="mi-engine" viewBox="0 0 24 24"><rect x="4.5" y="7.5" width="15" height="11.5" rx="3"/><path d="M12 7.5V4.5M9.5 4.5h5"/><path d="M9 12h.01M15 12h.01" stroke-width="2.6"/><path d="M9.5 15.5h5"/></symbol>
+  <symbol id="mi-friend" viewBox="0 0 24 24"><path d="M3.5 10.5L12 3.5l8.5 7"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5h4v5"/></symbol>
+  <symbol id="mi-random" viewBox="0 0 24 24"><path d="M13 3L5.5 13H12l-1 8 7.5-10H12z"/></symbol>
+  <symbol id="mi-pass" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19.5a5.5 5.5 0 0 1 11 0"/><path d="M15.5 5.8a3 3 0 0 1 0 5.4M17.5 14.5a4.8 4.8 0 0 1 3.5 5"/></symbol>
+  <symbol id="mi-master" viewBox="0 0 24 24"><path d="M7 4.5h10v6.5a5 5 0 0 1-10 0z"/><path d="M7 6.5H4.5V8a3 3 0 0 0 2.5 3M17 6.5h2.5V8a3 3 0 0 1-2.5 3"/><path d="M12 16v4M8.5 20h7"/></symbol>
 </defs>
 </svg>
 
@@ -115,31 +92,31 @@
   </div>
   <nav class="sb-nav" aria-label="Site navigation">
     <a class="nav-item" href="/"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><label style="cursor:inherit">Home</label></a>
-    <span class="nav-item is-disabled" aria-disabled="true" style="opacity:.5;cursor:default" title="Coming soon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg><label style="cursor:inherit">Coin Shop 🪙</label></span>
+    <span class="nav-item is-disabled" aria-disabled="true" style="opacity:.5;cursor:default" title="Coming soon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg><label style="cursor:inherit">Coin Shop</label></span>
     <div class="nav-group">All games</div>
     <a class="nav-item" href="/games/gomoku/lobby/">
-      <img class="mini" src="/games/gomoku/cover.svg" alt="" aria-hidden="true"><label>Gomoku</label>
+      <img class="mini" src="/games/gomoku/cover.svg" alt="" aria-hidden="true"><label data-i18n="nav.gomoku">Gomoku</label>
     </a>
     <a class="nav-item" href="/games/tictactoe/lobby/">
-      <img class="mini" src="/games/tictactoe/cover.svg" alt="" aria-hidden="true"><label>Tic-Tac-Toe</label>
+      <img class="mini" src="/games/tictactoe/cover.svg" alt="" aria-hidden="true"><label data-i18n="nav.ttt">Tic-Tac-Toe</label>
     </a>
     <a class="nav-item" href="/games/connect4/lobby/">
-      <img class="mini" src="/games/connect4/cover.svg" alt="" aria-hidden="true"><label>Connect 4</label>
+      <img class="mini" src="/games/connect4/cover.svg" alt="" aria-hidden="true"><label data-i18n="nav.connect4">Connect 4</label>
     </a>
     <a class="nav-item" href="/games/reversi/lobby/">
-      <img class="mini" src="/games/reversi/cover.svg" alt="" aria-hidden="true"><label>Othello</label>
+      <img class="mini" src="/games/reversi/cover.svg" alt="" aria-hidden="true"><label data-i18n="nav.othello">Othello</label>
     </a>
     <a class="nav-item active" href="/games/chess/lobby/">
-      <img class="mini" src="/games/chess/cover.svg" alt="" aria-hidden="true"><label>Chess</label>
+      <img class="mini" src="/games/chess/cover.svg" alt="" aria-hidden="true"><label data-i18n="nav.chess">Chess</label>
     </a>
     <a class="nav-item" href="/games/checkers/lobby/">
-      <img class="mini" src="/games/checkers/cover.svg" alt="" aria-hidden="true"><label>Checkers</label>
+      <img class="mini" src="/games/checkers/cover.svg" alt="" aria-hidden="true"><label data-i18n="nav.checkers">Checkers</label>
     </a>
     <a class="nav-item" href="/games/go/lobby/">
-      <img class="mini" src="/games/go/cover.svg?v=2" alt="" aria-hidden="true"><label>Go</label>
+      <img class="mini" src="/games/go/cover.svg?v=2" alt="" aria-hidden="true"><label data-i18n="nav.go">Go</label>
     </a>
     <a class="nav-item" href="/games/xiangqi/lobby/">
-      <img class="mini" src="/games/xiangqi/cover.svg?v=2" alt="" aria-hidden="true"><label>Xiangqi</label>
+      <img class="mini" src="/games/xiangqi/cover.svg?v=2" alt="" aria-hidden="true"><label data-i18n="nav.xiangqi">Xiangqi</label>
     </a>
 <div class="nav-group">More</div>
     <a class="nav-item" href="/tournament/">
@@ -167,10 +144,12 @@
 <main class="main">
 
   <!-- 游戏 Hero -->
-  <section class="g-hero">
+  <section class="g-hero arena-ghero">
+    <img class="arena-ghero-bg" src="/src/assets/arena/posters/featured-chess.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
     <div class="wrap">
       <span class="gcover" aria-hidden="true"><img src="/games/chess/cover.svg" alt=""></span>
-      <h1>Check the king. <em>Win the duel.</em></h1>
+      <span class="arena-ghero-eyebrow" data-i18n="arenaHall.featuredEyebrow">Featured · Chess</span>
+      <h1 data-i18n="bm.bm_chess_hero_h1">Check the king. Win the duel.</h1>
       <p class="sub" data-i18n="bm.bm_chess_hero_sub">Standard chess on an 8&times;8 board &mdash; against a three-level engine, or pass &amp; play on one screen with a friend.</p>
       <div class="chips">
         <span class="chip"><span class="dot"></span><span data-i18n="bm.bm_chess_chip1">8&times;8 board</span></span>
@@ -224,7 +203,7 @@
     <aside class="side">
       <section class="panel" aria-labelledby="ladTitle">
         <h3 id="ladTitle" data-i18n="bm.bm_chess_ladder_title">Chess Elo ladder</h3>
-        <p class="pnote">Top 10% this week &middot; weekly reset keeps it honest.</p>
+        <p class="pnote" data-i18n="arenaHall.ladderNote">Top 10% this week &middot; weekly reset keeps it honest.</p>
         <div id="rankRows" aria-live="polite">
           <div class="rank-empty">Loading the standings&hellip;</div>
         </div>
@@ -249,11 +228,11 @@
 
   <!-- How to play 4 步 -->
   <section class="how wrap" aria-labelledby="howTitle">
-    <h2 class="sec-h" id="howTitle">How to play<small>Checkmate the king &mdash; every piece moves by its own rules. Castling, en passant and promotion all included.</small></h2>
+    <h2 class="sec-h" id="howTitle"><span data-i18n="arenaHall.howTitle">How to play</span><small data-i18n="arenaHall.howSub">Checkmate the king &mdash; every piece moves by its own rules. Castling, en passant and promotion all included.</small></h2>
     <div class="how-grid">
-      <div class="step"><span class="sn">1</span><b>Open with control</b><span>Knights and bishops first &mdash; they reach the centre fast. Don't bring the queen out too early.</span></div>
+      <div class="step"><span class="sn">1</span><b data-i18n="arenaHall.step1T">Open with control</b><span data-i18n="arenaHall.step1B">Knights and bishops first &mdash; they reach the centre fast. Don't bring the queen out too early.</span></div>
       <div class="step"><span class="sn">2</span><b data-i18n="bm.bm_chess_step2_t">Threats over captures</b><span data-i18n="bm.bm_chess_step2_b">A move that threatens two pieces at once is worth more than one that wins one.</span></div>
-      <div class="step"><span class="sn">3</span><b>King safety</b><span>Castle early. Keep a pawn or two in front of your king &mdash; don't leave it naked in the centre.</span></div>
+      <div class="step"><span class="sn">3</span><b data-i18n="arenaHall.step3T">King safety</b><span data-i18n="arenaHall.step3B">Castle early. Keep a pawn or two in front of your king &mdash; don't leave it naked in the centre.</span></div>
       <div class="step"><span class="sn">4</span><b data-i18n="bm.bm_step4_climb">Climb the ladder</b><span data-i18n="bm.bm_step4_body">Every win moves your Elo across all three Duel sites. Weekly reset keeps it honest.</span></div>
     </div>
   </section>
@@ -261,7 +240,7 @@
   <!-- 天梯段位 -->
   <section class="ladder wrap" aria-label="Rank ladder">
     <div class="ladder-panel">
-      <div class="ladder-title">Chess Elo ladder<small>Wins here feed the global ladder · weekly reset</small></div>
+      <div class="ladder-title"><span data-i18n="bm.bm_chess_ladder_title">Chess Elo ladder</span><small data-i18n="arenaHall.ladderSub">Wins here feed the global ladder · weekly reset</small></div>
       <div class="tiers">
         <div class="tier"><i style="height:16px"></i><span>Bronze</span></div>
         <div class="tier"><i style="height:22px"></i><span>Silver</span></div>
