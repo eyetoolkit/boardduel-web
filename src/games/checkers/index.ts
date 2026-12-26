@@ -1,3 +1,17 @@
+import '../../styles/arena-tokens.css';
+import '../../styles/arena-skin.css';
+import '../../styles/arena-ios-feel.css';
+import { applyMotionPref } from '../../shared/motion-pref';
+import { setArenaMode } from '../../shared/arena-mode';
+import { mountBoardArenaShell } from '../../shared/arena-board-shell';
+import '../../styles/arena-shell.css';
+import '../../styles/arena-board-stage.css';
+
+applyMotionPref();
+
+let arenaShell: ReturnType<typeof mountBoardArenaShell> | null = null;
+let arenaExiting = false;
+
 import { decideEscapeAction, runEscapeLeave } from '../../shared/esc-leave';
 /**
  * BoardDuel · Checkers (English Draughts, 8×8) · arena 范式
@@ -507,6 +521,9 @@ window.addEventListener('popstate', () => {
 });
 function exitMatchToLobby(): void {
   leaveCard.hidden = true;
+  arenaExiting = true;
+  arenaShell?.closeSheet({ restoreFocus: false });
+  setArenaMode(null, document, window);
   cancelAiMove();
   if (backGuard) {
     backLeaving = true;
@@ -568,10 +585,12 @@ function showScreen(s: 'match' | 'end'): void {
   if (s === 'match') document.body.classList.add('bd-in-match');
   else document.body.classList.remove('bd-in-match');
   render();
+  arenaShell?.sync();
 }
 
 /* ====================== 新局 ====================== */
 function newGame(): void {
+  arenaExiting = false;
   cancelAiMove();
   state.board = initialBoard();
   // 新局清空动画快照：否则从终局局面回到初始局面会全盘乱pop
@@ -920,6 +939,52 @@ const ckCoord = (i: number): string => 'abcdefgh'[i % 8] + String(8 - Math.floor
  * 棋谱导出（2026-10-24 第四批）
  * 西洋跳棋 PDN 方言众多，先导出编号着法文本（起点-终点，a1 视角坐标）。
  * ====================== */
+/* ── T5 Arena 沉浸对局外壳：原按钮仅 el.click() 代理，原 DOM / i18n / Esc 契约不动 ── */
+const openArenaLeaveCard = () => {
+  if (arenaShell?.isSheetOpen()) arenaShell.closeSheet({ restoreFocus: false });
+  leaveCard.hidden = false;
+  leaveStay.focus({ preventScroll: true });
+};
+
+arenaShell = mountBoardArenaShell({
+  isActive: () => !arenaExiting && (!matchEl.hidden || !endEl.hidden),
+  isMatchScreen: () => !matchEl.hidden,
+  statusText: () => { const t = (turnEl.textContent || '').trim(); const s = (scoreEl.textContent || '').trim(); return s ? t + ' (' + s + ')' : t; },
+  onBack: () => {
+    if (state.over) { exitMatchToLobby(); return; }
+    openArenaLeaveCard();
+  },
+  soundBtn,
+  rulesUrl: '/how-to-play/checkers/',
+  openLeaveCard: openArenaLeaveCard,
+  dockItems: [
+    {
+      id: 'undo',
+      icon: 'undo',
+      label: () => window.t('common.undo'),
+      hidden: () => undoBtn.hidden,
+      disabled: () => state.over || state.history.length === 0,
+      onSelect: () => undoBtn.click(),
+    },
+    {
+      id: 'level',
+      icon: 'bot',
+      label: () => window.t('bg.bg_checkers_level'),
+      hidden: () => levelBtn.hidden,
+      disabled: () => state.over,
+      onSelect: () => levelBtn.click(),
+    },
+    {
+      id: 'resign',
+      icon: 'flag',
+      danger: true,
+      label: () => (resignBtn.classList.contains('is-confirm') ? window.t('bj.confirm_resign') : window.t('bj.resign')),
+      hidden: () => state.over,
+      onSelect: () => { resignBtn.click(); arenaShell?.sync(); },
+    },
+  ],
+});
+
 mountExportButton({
   game: 'checkers',
   ext: 'txt',

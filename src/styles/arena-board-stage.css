@@ -1,6 +1,7 @@
 /* ============================================================
  * BoardDuel · T5 多棋沉浸舞台皮肤（非锁文件 · 未分层）
  * 适用批次 1：Gomoku (#go-*) / Tic-Tac-Toe (#tt-*) / Connect4 (#c4-*)。
+ * 适用批次 2：Reversi (#rv-*) / Checkers (#ck-*) / Xiangqi (#xq-*)。
  * 与 Chess arena-stage.css 同源范式，独立文件零改动 T3 已上线 Chess。
  * 铁律：
  *  - 绝不整层隐藏 .bd-side（leaveCard / levelCard / 提示与求和卡均在其中）
@@ -48,7 +49,10 @@ html[data-arena="match"] .overlay {
 /* 对局主段：精确隐藏冗余状态卡/控制行/返回条，保留弹层与回放条 */
 html[data-arena="match"] body.home-v2 #go-match:not([hidden]),
 html[data-arena="match"] body.home-v2 #tt-match:not([hidden]),
-html[data-arena="match"] body.home-v2 #c4-match:not([hidden]) {
+html[data-arena="match"] body.home-v2 #c4-match:not([hidden]),
+html[data-arena="match"] body.home-v2 #rv-match:not([hidden]),
+html[data-arena="match"] body.home-v2 #ck-match:not([hidden]),
+html[data-arena="match"] body.home-v2 #xq-match:not([hidden]) {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -72,7 +76,10 @@ html[data-arena="match"] body.home-v2 .go-controls,
 html[data-arena="match"] body.home-v2 .go-chat,
 html[data-arena="match"] body.home-v2 #go-back-lobby,
 html[data-arena="match"] body.home-v2 #tt-back-lobby,
-html[data-arena="match"] body.home-v2 #c4-back-lobby {
+html[data-arena="match"] body.home-v2 #c4-back-lobby,
+html[data-arena="match"] body.home-v2 #rv-back-lobby,
+html[data-arena="match"] body.home-v2 #ck-back-lobby,
+html[data-arena="match"] body.home-v2 #xq-back-lobby {
   display: none !important;
 }
 
@@ -395,7 +402,10 @@ html[data-arena="match"] body.home-v2 #go-queue-cancel {
 /* 结算覆盖层：舞台保留暗场，玻璃结算卡居中（z-index 1150，高于 Dock；打开时 HUD/Dock 隐藏） */
 html[data-arena="match"] body.home-v2 #go-end:not([hidden]),
 html[data-arena="match"] body.home-v2 #tt-end:not([hidden]),
-html[data-arena="match"] body.home-v2 #c4-end:not([hidden]) {
+html[data-arena="match"] body.home-v2 #c4-end:not([hidden]),
+html[data-arena="match"] body.home-v2 #rv-end:not([hidden]),
+html[data-arena="match"] body.home-v2 #ck-end:not([hidden]),
+html[data-arena="match"] body.home-v2 #xq-end:not([hidden]) {
   position: fixed !important;
   inset: 0 !important;
   z-index: var(--arena-z-end) !important;
@@ -410,7 +420,10 @@ html[data-arena="match"] body.home-v2 #c4-end:not([hidden]) {
 }
 html[data-arena="match"] body.home-v2 #go-end .go-endbar,
 html[data-arena="match"] body.home-v2 #tt-end .go-endbar,
-html[data-arena="match"] body.home-v2 #c4-end .go-endbar {
+html[data-arena="match"] body.home-v2 #c4-end .go-endbar,
+html[data-arena="match"] body.home-v2 #rv-end .go-endbar,
+html[data-arena="match"] body.home-v2 #ck-end .go-endbar,
+html[data-arena="match"] body.home-v2 #xq-end .go-endbar {
   width: 100% !important;
   max-width: 420px !important;
   margin: 0 !important;
@@ -429,10 +442,16 @@ html[data-arena="match"] body.home-v2 .go-end-verdict.is-draw { color: var(--are
 html[data-arena="match"] body.home-v2 .go-end-line { color: var(--arena-text-muted) !important; }
 html[data-arena="match"] body.home-v2 #go-end:not([hidden]) .go-end-acts,
 html[data-arena="match"] body.home-v2 #tt-end:not([hidden]) .go-end-acts,
-html[data-arena="match"] body.home-v2 #c4-end:not([hidden]) .go-end-acts { display: flex !important; flex-direction: column !important; gap: 10px !important; margin-top: 22px !important; width: 100%; }
+html[data-arena="match"] body.home-v2 #c4-end:not([hidden]) .go-end-acts,
+html[data-arena="match"] body.home-v2 #rv-end:not([hidden]) .go-end-acts,
+html[data-arena="match"] body.home-v2 #ck-end:not([hidden]) .go-end-acts,
+html[data-arena="match"] body.home-v2 #xq-end:not([hidden]) .go-end-acts { display: flex !important; flex-direction: column !important; gap: 10px !important; margin-top: 22px !important; width: 100%; }
 html[data-arena="match"] body.home-v2 #go-end .go-end-acts .go-btn,
 html[data-arena="match"] body.home-v2 #tt-end .go-end-acts .go-btn,
-html[data-arena="match"] body.home-v2 #c4-end .go-end-acts .go-btn {
+html[data-arena="match"] body.home-v2 #c4-end .go-end-acts .go-btn,
+html[data-arena="match"] body.home-v2 #rv-end .go-end-acts .go-btn,
+html[data-arena="match"] body.home-v2 #ck-end .go-end-acts .go-btn,
+html[data-arena="match"] body.home-v2 #xq-end .go-end-acts .go-btn {
   width: 100% !important;
   min-height: 50px !important;
   border-radius: 14px !important;
@@ -442,7 +461,10 @@ html[data-arena="match"] body.home-v2 #c4-end .go-end-acts .go-btn {
 }
 html[data-arena="match"] body.home-v2 #go-end .go-end-acts .go-btn.is-primary,
 html[data-arena="match"] body.home-v2 #tt-end .go-end-acts .go-btn.is-primary,
-html[data-arena="match"] body.home-v2 #c4-end .go-end-acts .go-btn.is-primary {
+html[data-arena="match"] body.home-v2 #c4-end .go-end-acts .go-btn.is-primary,
+html[data-arena="match"] body.home-v2 #rv-end .go-end-acts .go-btn.is-primary,
+html[data-arena="match"] body.home-v2 #ck-end .go-end-acts .go-btn.is-primary,
+html[data-arena="match"] body.home-v2 #xq-end .go-end-acts .go-btn.is-primary {
   background: var(--arena-cta-bg) !important;
   color: #FFFFFF !important;
   border-color: transparent !important;
@@ -478,7 +500,10 @@ html[data-arena="match"] .duel-consent .dc-actions button { min-height: 44px; pa
   html[data-arena="match"] body.home-v2 .go-clocks { gap: 8px !important; }
   html[data-arena="match"] body.home-v2 #go-match:not([hidden]),
   html[data-arena="match"] body.home-v2 #tt-match:not([hidden]),
-  html[data-arena="match"] body.home-v2 #c4-match:not([hidden]) { gap: 4px !important; }
+  html[data-arena="match"] body.home-v2 #c4-match:not([hidden]),
+  html[data-arena="match"] body.home-v2 #rv-match:not([hidden]),
+  html[data-arena="match"] body.home-v2 #ck-match:not([hidden]),
+  html[data-arena="match"] body.home-v2 #xq-match:not([hidden]) { gap: 4px !important; }
   html[data-arena="match"] body.home-v2 .bd-board-wrap {
     width: min(calc(100vw - 24px - var(--arena-safe-left) - var(--arena-safe-right)), calc(100dvh - 202px - var(--arena-safe-top) - var(--arena-safe-bottom))) !important;
     max-width: 100% !important;
@@ -494,4 +519,64 @@ html[data-arena="match"] .duel-consent .dc-actions button { min-height: 44px; pa
   }
   html[data-arena="match"] body.home-v2 .arena-dock-btn { min-height: 46px; padding-top: 3px; padding-bottom: 3px; }
   html[data-arena="match"] body.home-v2 #go-hintcard:not([hidden]) { max-height: 52dvh; bottom: calc(76px + var(--arena-safe-bottom)) !important; }
+}
+
+/* ============================================================
+ * 批次 2：Reversi / Checkers / Xiangqi 专属棋盘比例与配色
+ * ============================================================ */
+
+/* 中国象棋：viewBox 448×498（PAD=24, CELL=50, COLS=9, ROWS=10）竖长比例，绝不压成正方形 */
+html[data-arena="match"] body.home-v2 #xq-match .bd-board-wrap {
+  aspect-ratio: 448 / 498 !important;
+  width: min(calc(100vw - 32px - var(--arena-safe-left) - var(--arena-safe-right)), calc((100dvh - 226px - var(--arena-safe-top) - var(--arena-safe-bottom)) * 448 / 498), 520px) !important;
+  max-height: calc(100dvh - 226px - var(--arena-safe-top) - var(--arena-safe-bottom)) !important;
+}
+html[data-arena="match"] body.home-v2 #xq-match .bd-board-wrap #bd-board {
+  aspect-ratio: 448 / 498 !important;
+}
+html[data-arena="match"] body.home-v2.bd-replay #xq-match .bd-board-wrap {
+  width: min(calc(100vw - 32px - var(--arena-safe-left) - var(--arena-safe-right)), calc((100dvh - 300px - var(--arena-safe-top) - var(--arena-safe-bottom)) * 448 / 498), 480px) !important;
+  max-height: calc(100dvh - 300px - var(--arena-safe-top) - var(--arena-safe-bottom)) !important;
+}
+@media (max-height: 520px) {
+  html[data-arena="match"] body.home-v2 #xq-match .bd-board-wrap {
+    width: min(calc(100vw - 24px - var(--arena-safe-left) - var(--arena-safe-right)), calc((100dvh - 202px - var(--arena-safe-top) - var(--arena-safe-bottom)) * 448 / 498)) !important;
+    max-height: calc(100dvh - 202px - var(--arena-safe-top) - var(--arena-safe-bottom)) !important;
+  }
+  html[data-arena="match"] body.home-v2.bd-replay #xq-match .bd-board-wrap {
+    width: min(calc(100vw - 24px - var(--arena-safe-left) - var(--arena-safe-right)), calc((100dvh - 290px - var(--arena-safe-top) - var(--arena-safe-bottom)) * 448 / 498)) !important;
+    max-height: calc(100dvh - 290px - var(--arena-safe-top) - var(--arena-safe-bottom)) !important;
+  }
+}
+
+/* 黑白棋：深翡翠呢绒棋盘 + 黑玉/象牙白棋子 + 琥珀合法位提示环 */
+html[data-arena="match"] body.home-v2 #rv-match .rv-board {
+  --rv-bg: #165B47;
+  --rv-border: rgba(167, 243, 208, .32);
+  --rv-grid: rgba(167, 243, 208, .24);
+  --rv-black: #0F172A;
+  --rv-black-edge: rgba(226, 232, 240, .55);
+  --rv-white: #F8FAFC;
+  --rv-white-edge: rgba(15, 23, 42, .35);
+  --rv-hint: #FBBF24;
+}
+
+/* 西洋跳棋：暖枫胡桃木深浅格 + 珊瑚红/墨蓝棋（黑棋亮银描边保证深格可辨）+ 金色王冠环 */
+html[data-arena="match"] body.home-v2 #ck-match .ck-board {
+  --ck-plate: #7A4B2A;
+  --ck-board-dark: #9C633B;
+  --ck-board-light: #F2D7AF;
+  --ck-border: rgba(255, 226, 186, .38);
+  --ck-piece-red: #FF4D42;
+  --ck-piece-red-edge: #9E1B16;
+  --ck-piece-black: #1B2238;
+  --ck-piece-black-edge: #CBD5E1;
+  --ck-king: #FBBF24;
+}
+
+/* 中国象棋：温润枫木棋盘 + 深棕线纹 + 象牙棋牌（红黑字原逻辑不动） */
+html[data-arena="match"] body.home-v2 #xq-match .xq-board {
+  --xq-board-bg: #E5B879;
+  --xq-line: #5E3A16;
+  --xq-piece-bg: #FCF0D4;
 }
