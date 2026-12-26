@@ -1,3 +1,17 @@
+import '../../styles/arena-tokens.css';
+import '../../styles/arena-skin.css';
+import '../../styles/arena-ios-feel.css';
+import { applyMotionPref } from '../../shared/motion-pref';
+import { setArenaMode } from '../../shared/arena-mode';
+import { mountBoardArenaShell } from '../../shared/arena-board-shell';
+import '../../styles/arena-shell.css';
+import '../../styles/arena-board-stage.css';
+
+applyMotionPref();
+
+let arenaShell: ReturnType<typeof mountBoardArenaShell> | null = null;
+let arenaExiting = false;
+
 import { decideEscapeAction, runEscapeLeave } from '../../shared/esc-leave';
 /**
  * BoardDuel · Gomoku（五子棋）15×15 · 完整可玩
@@ -1159,6 +1173,9 @@ function stayInGame(): void {
  */
 function exitMatchToLobby(): void {
   leaveCard.hidden = true;
+  arenaExiting = true;
+  arenaShell?.closeSheet({ restoreFocus: false });
+  setArenaMode(null, document, window);
   cancelAiMove();
   resetReplayUI();
   abortQueue(true);
@@ -1193,6 +1210,7 @@ function showScreen(s: UIState['screen']): void {
   document.body.classList.toggle('bd-in-match', s !== 'lobby');
   // 进对局才武装"侧滑退出"守卫；回大厅/终局时不拦（没有未下完的棋可丢）
   if (s === 'match') armBackGuard();
+  arenaShell?.sync();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1200,6 +1218,7 @@ function showScreen(s: UIState['screen']): void {
    新局
    ══════════════════════════════════════════════════════════════ */
 function newGame(): void {
+  arenaExiting = false;
   // 上一局挂起的引擎落子不能带进新局（否则新盘上会凭空多一子）
   cancelAiMove();
   state.board = emptyBoard() as GBoard;
@@ -2039,6 +2058,74 @@ window.addEventListener('i18n:change', () => { try { renderHud(); } catch (e) { 
  * 棋谱导出（2026-10-24 第四批）
  * 五子棋用 SGF（GM[1] / SZ[15]），与围棋同一格式族，桌面 SGF 阅读器可直接开。
  * ====================== */
+/* ── T5 Arena 沉浸对局外壳：原按钮仅 el.click() 代理，原 DOM / i18n / Esc 契约不动 ── */
+const openArenaLeaveCard = () => {
+  if (arenaShell?.isSheetOpen()) arenaShell.closeSheet({ restoreFocus: false });
+  leaveCard.hidden = false;
+  $<HTMLButtonElement>('go-leave-stay').focus({ preventScroll: true });
+};
+
+arenaShell = mountBoardArenaShell({
+  isActive: () => !arenaExiting && (!matchEl.hidden || !endEl.hidden),
+  isMatchScreen: () => !matchEl.hidden && state.reviewAt === null,
+  statusText: () => (turnEl.textContent || '').trim(),
+  onBack: () => {
+    if (state.over) { exitMatchToLobby(); return; }
+    openArenaLeaveCard();
+  },
+  soundBtn,
+  rulesUrl: '/how-to-play/gomoku/',
+  openLeaveCard: openArenaLeaveCard,
+  dockItems: [
+    {
+      id: 'undo',
+      icon: 'undo',
+      label: () => window.t('common.undo'),
+      hidden: () => state.reviewAt !== null,
+      disabled: () => state.over || (state.mode !== 'ranked' && state.history.length === 0),
+      onSelect: () => undoBtn.click(),
+    },
+    {
+      id: 'hint',
+      icon: 'hint',
+      label: () => window.t('bg.bg_gomoku_hint'),
+      hidden: () => state.over || state.reviewAt !== null,
+      onSelect: () => { if (hintCard.hidden) hintBtn.click(); else { hintCard.hidden = true; arenaShell?.sync(); } },
+    },
+    {
+      id: 'level',
+      icon: 'bot',
+      label: () => window.t('bg.bg_gomoku_level'),
+      hidden: () => levelBtn.hidden || state.reviewAt !== null,
+      disabled: () => state.over,
+      onSelect: () => levelBtn.click(),
+    },
+    {
+      id: 'draw',
+      icon: 'draw',
+      label: () => window.t('bg.bg_gomoku_draw'),
+      hidden: () => drawBtn.hidden || state.over || state.reviewAt !== null,
+      onSelect: () => drawBtn.click(),
+    },
+    {
+      id: 'replay',
+      icon: 'rotate',
+      label: () => window.t('bg.bg_gomoku_replay'),
+      hidden: () => state.reviewAt !== null,
+      disabled: () => state.moves.length === 0,
+      onSelect: () => replayBtn.click(),
+    },
+    {
+      id: 'resign',
+      icon: 'flag',
+      danger: true,
+      label: () => (resignBtn.classList.contains('is-confirm') ? window.t('bj.confirm_resign') : window.t('bj.resign')),
+      hidden: () => state.over || state.reviewAt !== null,
+      onSelect: () => { resignBtn.click(); arenaShell?.sync(); },
+    },
+  ],
+});
+
 mountExportButton({
   game: 'gomoku',
   ext: 'sgf',
