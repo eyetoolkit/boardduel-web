@@ -154,9 +154,10 @@ test('T8 pageswap/pagereveal/bfcache persisted 清理与低动效 skipTransition
   const wlWin = fakeWin('/', '');
   assert.equal(initViewTransitions(wlWin, doc), true);
   assert.equal(initViewTransitions(wlWin, doc), true);
-  assert.deepEqual(Object.keys(wlWin._handlers).sort(), ['pagehide', 'pageswap', 'pagereveal', 'reveal'].sort());
+  assert.deepEqual(Object.keys(wlWin._handlers).sort(), ['pagehide', 'pageswap', 'pagereveal', 'reveal', 'unhandledrejection'].sort());
   const src = read('src/shared/view-transition.ts');
-  assert.ok(!/\bpreventDefault\s*\(/.test(src), 'VT 模块绝不拦截点击');
+  assert.ok(!src.includes("addEventListener('click'") && !src.includes('addEventListener("click"'), 'VT 模块绝不监听点击');
+  assert.ok(src.includes('Transition was aborted') && src.includes('unhandledrejection'));
   assert.ok(!/\.pushState\s*\(/.test(src), 'VT 模块不做 pushState 伪路由');
 });
 
@@ -236,4 +237,21 @@ test('T8 大厅侧栏中英混杂与 Coin Shop 🪙 治理：既有 i18n 键齐�
   const ja = JSON.parse(read('public/i18n/ja.json'));
   assert.ok(!/[A-Za-z]{3,}/.test(ja.membership.tab_history.replace('BoardDuel', '')), 'ja tab_history 半英文残留');
   assert.equal(read('shop/index.html').includes('dictVersion:91'), true);
+});
+
+
+test('T8 unhandledrejection 精准兜底仅拦截跨页 VT 中止异常，其他错误照常上报', () => {
+  const doc = fakeDoc();
+  const wl = fakeWin('/', '');
+  assert.equal(initViewTransitions(wl, doc), true);
+  const fns = (wl as any)._handlers.unhandledrejection || [];
+  assert.equal(fns.length, 1);
+  let prevented = 0;
+  fns[0]({ reason: { name: 'InvalidStateError', message: 'Transition was aborted because of invalid state. Page already revealed' }, preventDefault() { prevented++; } });
+  assert.equal(prevented, 1);
+  fns[0]({ reason: { name: 'InvalidStateError', message: 'Transition was aborted because of invalid state. ViewTransition opt-in disabled' }, preventDefault() { prevented++; } });
+  assert.equal(prevented, 2);
+  fns[0]({ reason: new Error('real app bug'), preventDefault() { prevented++; } });
+  fns[0]({ reason: { name: 'InvalidStateError', message: 'Some other state error' }, preventDefault() { prevented++; } });
+  assert.equal(prevented, 2);
 });
