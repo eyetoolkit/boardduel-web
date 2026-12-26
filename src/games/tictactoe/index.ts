@@ -1,3 +1,4 @@
+import { decideEscapeAction, runEscapeLeave } from '../../shared/esc-leave';
 /**
  * BoardDuel · Tic-Tac-Toe · arena 范式首拷贝（2026-10-03）
  * ------------------------------------------------------------
@@ -978,7 +979,17 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { exitReplay(); return; }
   }
   if (e.key === 'Escape' && state.screen === 'match') {
-    exitMatchToLobby();
+    const handled = runEscapeLeave(
+      decideEscapeAction({
+        screen: state.screen,
+        over: state.over,
+        inReplay: state.reviewAt !== null,
+        leaveCardOpen: !leaveCard.hidden,
+        otherModalOpen: !levelCard.hidden,
+      }),
+      { leaveCard, leaveStay: leaveStay, closeOtherModal: () => { levelCard.hidden = true; } },
+    );
+    if (handled) e.preventDefault();
   }
 });
 

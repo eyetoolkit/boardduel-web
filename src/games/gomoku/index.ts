@@ -1,3 +1,4 @@
+import { decideEscapeAction, runEscapeLeave } from '../../shared/esc-leave';
 /**
  * BoardDuel · Gomoku（五子棋）15×15 · 完整可玩
  *
@@ -1153,7 +1154,7 @@ function stayInGame(): void {
 
 /**
  * 统一的"退出对局回大厅"出口：底栏返回键、终局页返回键、Esc、
- * 以及退出确认框的"离开"都走这里。旧内嵌大厅已删除 —— 回大厅 = 真跳转模式页；
+ * 以及退出确认框的"离开"走这里（Esc 仅打开离开确认，不直接退出）。旧内嵌大厅已删除 —— 回大厅 = 真跳转模式页；
  * 占位历史条目顺势消费并把当前条目替换成大厅页，后退不会掉回对局。
  */
 function exitMatchToLobby(): void {
@@ -1928,7 +1929,17 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { exitReplay(); return; }
   }
   if (e.key === 'Escape' && state.screen === 'match') {
-    exitMatchToLobby();
+    const handled = runEscapeLeave(
+      decideEscapeAction({
+        screen: state.screen,
+        over: state.over,
+        inReplay: state.reviewAt !== null,
+        leaveCardOpen: !leaveCard.hidden,
+        otherModalOpen: !levelCard.hidden,
+      }),
+      { leaveCard, leaveStay: $<HTMLButtonElement>('go-leave-stay'), closeOtherModal: () => { levelCard.hidden = true; } },
+    );
+    if (handled) e.preventDefault();
   }
 });
 

@@ -1,3 +1,4 @@
+import { decideEscapeAction, runEscapeLeave } from '../../shared/esc-leave';
 /**
  * BoardDuel · Chess (8×8) · arena 范式拷贝（2026-10-03）
  * ------------------------------------------------------------
@@ -1175,7 +1176,19 @@ document.addEventListener('keydown', (e) => {
     if (e.key === ' ') { e.preventDefault(); state.replayPlaying ? stopReplay() : startReplay(); return; }
     if (e.key === 'Escape') { exitReplay(); return; }
   }
-  if (e.key === 'Escape' && state.screen === 'match') exitMatchToLobby();
+  if (e.key === 'Escape' && state.screen === 'match') {
+    const handled = runEscapeLeave(
+      decideEscapeAction({
+        screen: state.screen,
+        over: state.over,
+        inReplay: state.reviewAt !== null,
+        leaveCardOpen: !leaveCard.hidden,
+        otherModalOpen: !levelCard.hidden,
+      }),
+      { leaveCard, leaveStay: leaveStay, closeOtherModal: () => { levelCard.hidden = true; } },
+    );
+    if (handled) e.preventDefault();
+  }
 });
 
 const ic = inviteCode();
