@@ -103,3 +103,47 @@ test('Shop /shop/: item price .cost passes WCAG AA on light card and dark card b
     assert.ok(contrast(darkColor, bg) >= 4.5, `cost dark ${darkColor} on ${bg} = ${contrast(darkColor, bg).toFixed(2)}`);
   }
 });
+
+test('P1-4 Board chess AI / Go AI: danger and primary .go-btn pass WCAG AA in light/dark and :hover', () => {
+  const chess = read('src/styles/chess-paper.css');
+  const go = read('src/styles/go-paper.css');
+
+  // Light: normal button bg is --bg-subtle #F1F2FA, :hover bg #FFFFFF
+  const chDangerL = extractColor(chess, 'body.home-v2 .go-btn.is-danger');
+  for (const bg of ['#F1F2FA', '#FFFFFF']) {
+    assert.ok(contrast(chDangerL, bg) >= 4.5, `chess danger light ${chDangerL} on ${bg} = ${contrast(chDangerL, bg).toFixed(2)}`);
+  }
+
+  const goPrimaryLBg = extractBg(go, 'body.home-v2 .go-btn.is-primary');
+  const goPrimaryL = extractColor(go, 'body.home-v2 .go-btn.is-primary');
+  assert.ok(contrast(goPrimaryL, goPrimaryLBg) >= 4.5, `go primary light ${goPrimaryL} on ${goPrimaryLBg}`);
+  const goPrimaryLHoverBg = extractBg(go, 'body.home-v2 .go-btn.is-primary:hover');
+  assert.ok(contrast(goPrimaryL, goPrimaryLHoverBg) >= 4.5, `go primary light hover ${goPrimaryL} on ${goPrimaryLHoverBg}`);
+
+  const goDangerL = extractColor(go, 'body.home-v2 .go-btn.is-danger');
+  for (const bg of ['#F1F2FA', '#FFFFFF']) {
+    assert.ok(contrast(goDangerL, bg) >= 4.5, `go danger light ${goDangerL} on ${bg} = ${contrast(goDangerL, bg).toFixed(2)}`);
+  }
+
+  // Dark: button bg --ink3 (#1A1B2E), explicit dark hover bg (#222336) so light text never lands on #FFFFFF
+  const chHoverBg = extractBg(chess, 'html[data-theme="dark"] body.home-v2 .go-btn:hover');
+  assert.notEqual(chHoverBg.toUpperCase(), '#FFFFFF', 'chess dark .go-btn:hover must not be white');
+  assert.ok(contrast('#E8EAF4', chHoverBg) >= 4.5, 'chess normal btn text on dark hover bg');
+
+  for (const [name, css] of [['chess', chess], ['go', go]]) {
+    const dangerD = extractColor(css, 'html[data-theme="dark"] body.home-v2 .go-btn.is-danger');
+    const dangerDHoverBg = extractBg(css, 'html[data-theme="dark"] body.home-v2 .go-btn.is-danger:hover');
+    for (const bg of ['#1A1B2E', dangerDHoverBg]) {
+      assert.ok(contrast(dangerD, bg) >= 4.5, `${name} danger dark ${dangerD} on ${bg} = ${contrast(dangerD, bg).toFixed(2)}`);
+    }
+  }
+
+  const goPrimaryD = extractColor(go, 'html[data-theme="dark"] body.home-v2 .go-btn.is-primary');
+  const goPrimaryDBg = extractBg(go, 'html[data-theme="dark"] body.home-v2 .go-btn.is-primary');
+  assert.ok(contrast(goPrimaryD, goPrimaryDBg) >= 4.5, `go primary dark ${goPrimaryD} on ${goPrimaryDBg}`);
+
+  // KataGo load note must not rely on opacity:.55 (composites to ~3.45:1 on light board host)
+  const noteRule = go.match(/\.go-kg-load-note\s*\{([^}]+)\}/)?.[1] || '';
+  assert.ok(noteRule.includes('opacity: 1'), 'kg-load-note uses opacity: 1');
+  assert.ok(noteRule.includes('var(--mute2)'), 'kg-load-note uses AA --mute2 color');
+});

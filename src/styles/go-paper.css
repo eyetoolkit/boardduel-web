@@ -127,6 +127,14 @@ body.home-v2 .go-count-line b { font-size: 1.05rem; }
 body.home-v2 .go-count-acts { display: flex; gap: 8px; }
 body.home-v2 .go-count-acts .go-btn { flex: 1; min-height: 40px; }
 
+/* ── 操作按钮对比度（WCAG AA ≥4.5:1；主按钮金底深墨字与 chess 对齐） ── */
+body.home-v2 .go-btn.is-primary {
+  background: #F59E0B; color: #1E1B39; border-color: transparent;
+}
+body.home-v2 .go-btn.is-primary:hover { background: #FBBF24; color: #1E1B39; border-color: transparent; }
+body.home-v2 .go-btn.is-danger { color: #B91C1C; }
+body.home-v2 .go-btn.is-danger:hover { border-color: #B91C1C; background: #FFFFFF; }
+
 /* ── 玩家头像：桌面隐藏，移动端 arena 玩家条显示 ── */
 body.home-v2 .go-avatar { display: none; }
 
@@ -431,7 +439,7 @@ body.home-v2 .go-invite-qr-hint {
   font-size: 13px;
   line-height: 1.35;
 }
-.go-kg-load-note { opacity: .55; font-size: 11px; white-space: nowrap; }
+.go-kg-load-note { color: var(--mute2); opacity: 1; font-size: 11px; white-space: nowrap; }
 .go-kg-track {
   height: 5px;
   border-radius: 999px;
@@ -544,3 +552,9 @@ body.home-v2 .go-scorepanel-komi {
   background: var(--go-wr-fill);
   transition: width .35s ease;
 }
+
+/* ── 暗色按钮对比度（金底深墨主按钮 + 浅红危险按钮，AA ≥4.5:1） ── */
+html[data-theme="dark"] body.home-v2 .go-btn.is-primary { background: #F59E0B; color: #1E1B39; border-color: transparent; }
+html[data-theme="dark"] body.home-v2 .go-btn.is-primary:hover { background: #FBBF24; color: #1E1B39; border-color: transparent; }
+html[data-theme="dark"] body.home-v2 .go-btn.is-danger { color: #F87171; }
+html[data-theme="dark"] body.home-v2 .go-btn.is-danger:hover { border-color: #F87171; background: #222336; color: #F87171; }
